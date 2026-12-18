@@ -284,7 +284,7 @@
 .scan [data-at].on{opacity:1}
 .vel{display:grid;gap:12px;margin:16px 0}
 .vel-l{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
-.vel-l i{display:block;altitude:14px;border-radius:7px;background:var(--fill)}
+.vel-l i{display:block;height:14px;border-radius:7px;background:var(--fill)}
 .vel-l b{text-align:right}
 .vel-n{font-weight:700;margin:4px 0 0}
 .alt{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
@@ -307,7 +307,7 @@
 #importantes .questao figure.largo{max-width:560px}
 .copia{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .copia p{margin:0 0 6px;font-size:.85rem}
-.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-altitude:1.5}
+.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-height:1.5}
 .copia-b{padding:.45em 1em;font-size:.85rem}
 @media (max-width:480px){.vel-l{grid-template-columns:96px 1fr 48px}.prof,.alc-g{grid-template-columns:1fr}}
 </style>
@@ -457,7 +457,7 @@
 <h3>Depth</h3>
 <p class="bom">Work the way the best expert in the field would.</p>
 <p>Saying "act like an expert" only changes the words the AI uses. Ask it to use the same tools an expert would. Give it a goal that seems impossible and call it reasonable. Have it check your assumptions against the raw data. Then verify the result independently.</p>
-<p class="analogia">Like in everyday life: a home cook tastes the food and says, "It’s good." A chef uses a thermometer and a yardstick, then asks a customer to taste it.</p>
+<p class="analogia">Like in everyday life: a home cook tastes the food and says, "It’s good." A chef uses a thermometer and a kitchen scale, then asks a customer to taste it.</p>
 <div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>Do ____ the way the world’s best expert in this field would. Use the same tools and methods an expert would use. The goal is ____. Treat it as reasonable and keep going if it seems impossible. Check my assumptions against the raw data. Finally, show me how to verify the result independently.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
 <ul class="chips"><li>tools the best experts use</li><li>independent check</li><li>good for analysis and research</li></ul>
 </div>
@@ -507,7 +507,7 @@
 <h2>Two questions before you ask for 10x</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>What if the AI says it succeeded when it didn’t?</h3>
-<figure class="largo"><img alt="A stopwatch and a yardstick next to a laptop" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
+<figure class="largo"><img alt="A stopwatch and a balance scale next to a laptop" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
 <p class="sub">Here’s the real risk with a big goal. If you let the AI be the only judge, it can claim success without proof. Without any tests, a prompt like “delete half the code without breaking anything” turns into “delete half the code.”</p>
 <div class="duas">
 <div class="bloco">
@@ -625,7 +625,7 @@
 <details><summary>Does this work with ChatGPT and Gemini, or only with Claude?</summary><p>It works with any of them. What matters is how you write the prompt. Felix Rieseberg says his tip works across models, too.</p></details>
 <details><summary>Won’t asking for 100 times more make the AI make things up?</summary><p>It can if you let the AI be the only judge. That’s why every prompt in the kit includes a guardrail and asks for measurable evidence. You check the number at the end. If the AI falls short, it has to report what it actually achieved.</p></details>
 <details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance because the AI keeps looking longer. Our benchmark shows how many minutes each prompt takes.</p></details>
-<details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke shared a friend’s prompt. The kit brings those ideas together and adds a way to measure results and a guardrail.</p></details>
+<details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke described the prompt he uses ("a friend says it can be 10x faster and I can't find it"). The kit brings those ideas together and adds a way to measure results and a guardrail.</p></details>
 <details><summary>What about the student who solved the impossible problem?</summary><p>That was George Dantzig. In 1939, he got to class late, saw two problems on the board, and solved them because he thought they were homework. Both were unsolved problems in statistics. He later said he wouldn’t have tried if he’d known. The same idea applies here. Believing there’s a solution can change how far you look for one.</p></details>
 </div>
 </div></div></section>
