@@ -372,7 +372,7 @@
 <article class="pub"><img alt="Mujer en la sala de su casa aprendiendo a usar IA en su computadora portátil" class="quem-img" height="507" loading="lazy" src="../assets/quem-aprende.jpg" width="760"/>
 <h3>Estás aprendiendo a usar IA</h3>
 <p>Haces una pregunta y recibes una respuesta correcta, pero poco útil. Quieres saber qué instrucciones darle a la IA para que haga un mejor trabajo sin tener que ser especialista.</p>
-<p class="usa">Usa las cinco instrucciones listas para copiar y el verificador</p></article>
+<p class="usa">Usa las cinco instrucciones listas para copiar y el evaluador</p></article>
 <article class="pub"><img alt="Hombre en la oficina de su tienda con un panel que armó sin programar" class="quem-img" height="507" loading="lazy" src="../assets/quem-constroi.jpg" width="760"/>
 <h3>Creas con IA sin programar</h3>
 <p>Una hoja de cálculo, un sitio web, una automatización, un texto de ventas. Consigues un resultado, pero sientes que podría ser mejor y no sabes qué instrucciones dar para lograrlo.</p>
@@ -380,7 +380,7 @@
 <article class="pub"><img alt="Desarrolladora en su oficina en casa, con código y un gráfico de tiempos detrás" class="quem-img" height="507" loading="lazy" src="../assets/quem-tecnico.jpg" width="760"/>
 <h3>Tienes perfil técnico y usas agentes</h3>
 <p>Le pides a Claude Code o a Codex que optimice algo y consigues una mejora pequeña. Estas IA pueden modificar archivos y ejecutar programas en tu computadora. Buscas una instrucción para que el agente replantee cómo hacerlo y use pruebas para comprobar que todo sigue funcionando.</p>
-<p class="usa">Usa la escala, el banco de pruebas y la instrucción para mejorar la velocidad</p></article>
+<p class="usa">Usa la regla, el banco de pruebas y la instrucción para mejorar la velocidad</p></article>
 </div>
 </div></section>
 
@@ -512,7 +512,7 @@
 <div class="duas">
 <div class="bloco">
 <h3>Qué hacer</h3>
-<p>Incluye el límite en la instrucción (las pruebas deben pasar, el diseño debe quedar igual, el total de la hoja de cálculo debe cuadrar). Mide por tu cuenta antes y después, con el mismo criterio. En nuestras pruebas, la IA tenía prohibido modificarlas. Aun así, restauramos las pruebas originales antes de medir.</p>
+<p>Incluye el límite en la instrucción (las pruebas deben pasar, el diseño debe quedar igual, el total de la hoja de cálculo debe cuadrar). Mide por tu cuenta antes y después, con el mismo criterio. En nuestro banco de pruebas, la IA no tocó las pruebas. Aun así, restauramos las pruebas originales antes de medir.</p>
 <p class="medido">En nuestras pruebas pasó esto: la IA dio una cifra mayor que la que medimos. Las cifras están en Medido.</p>
 </div>
 <div class="bloco">
@@ -582,7 +582,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
 </div>
-<pre id="pedidoTxt">Ayúdame a pedir más. Usa el método del kit prompts10x (https://github.com/inematds/prompts10x). Una instrucción ambiciosa tiene cinco partes. Fija una meta grande (10 o 100 veces, en lugar de "un poco"). Define la cifra actual como punto de partida y aclara qué debe seguir funcionando. Pide que alguien externo mida el resultado antes y después. Si la meta es imposible, explica cuál es el límite real y demuéstralo. Primero, pregúntame por la cifra actual y por lo que debe seguir funcionando si aún no te lo he dicho. Luego reescribe mi instrucción en cinco versiones. Velocidad (100 veces mejor). Altura (la meta que va más allá de esta tarea). Profundidad (cómo lo haría el mejor especialista con sus herramientas). Alcance (cambia el sustantivo por un verbo y reúne a un equipo de distintas áreas). El amigo que ya encontró la solución ("un amigo dijo que puede quedar 10 veces mejor y yo lo dudo"). Dime cuál de las cinco encaja mejor con mi tarea y por qué. Espera a que te dé el visto bueno para empezar. Si puedes ejecutar programas aquí, descarga el kit en una carpeta mía y ejecuta los comandos python3 -m kit ampliar y python3 -m kit conferir. Mi instrucción es: </pre>
+<pre id="pedidoTxt">Ayúdame a pedir más. Usa el método del kit prompts10x (https://github.com/inematds/prompts10x). Una instrucción ambiciosa tiene cinco partes. Fija una meta grande (10 o 100 veces, en lugar de "un poco"). Define la cifra actual como punto de partida y aclara qué debe seguir funcionando. Pide que alguien externo mida el resultado antes y después. Si la meta es imposible, explica cuál es el límite real y demuéstralo. Primero, pregúntame por la cifra actual y por lo que debe seguir funcionando si aún no te lo he dicho. Luego reescribe mi instrucción en cinco versiones. Velocidad (100 veces mejor). Altura (la meta que va más allá de esta tarea). Profundidad (cómo lo haría el mejor especialista con sus herramientas). Alcance (cambia el sustantivo por un verbo y reúne a un equipo de distintas áreas). El amigo que ya encontró la solución ("un amigo dijo que puede quedar 10 veces mejor y no la encuentro"). Dime cuál de las cinco encaja mejor con mi tarea y por qué. Espera a que te dé el visto bueno para empezar. Si puedes ejecutar programas aquí, descarga el kit en una carpeta mía y ejecuta los comandos python3 -m kit ampliar y python3 -m kit conferir. Mi instrucción es: </pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -623,9 +623,9 @@
 <div class="faq">
 <details><summary>¿Necesito saber programar?</summary><p>No. Las cinco instrucciones son textos que puedes copiar, adaptar a tu caso y pegar en la IA. El kit en Python sirve para generar las instrucciones y medir los resultados en tu computadora.</p></details>
 <details><summary>¿Funciona en ChatGPT y Gemini o solo en Claude?</summary><p>Funciona en cualquiera. El método se centra en cómo escribes la instrucción. Felix Rieseberg dice lo mismo: su consejo funciona con cualquier modelo.</p></details>
-<details><summary>¿Pedirlo 100 veces hace que la IA invente cosas?</summary><p>Puede pasar si la IA es la única que evalúa el resultado. Por eso, cada instrucción del kit incluye un freno y una prueba que da un puntaje. Al final, puedes comprobar ese puntaje. Si la IA no alcanza la meta, tiene que decir hasta dónde llegó de verdad.</p></details>
+<details><summary>¿Pedirlo 100 veces hace que la IA invente cosas?</summary><p>Puede pasar si la IA es la única que evalúa el resultado. Por eso, cada instrucción del kit incluye un freno y una prueba medida antes y después. Al final, compruebas tú la cifra. Si la IA no alcanza la meta, tiene que decir hasta dónde llegó de verdad.</p></details>
 <details><summary>¿Consume más?</summary><p>Toma un poco más de tiempo y consume un poco más de tu suscripción porque la IA sigue buscando antes de detenerse. El banco de pruebas muestra cuántos minutos toma cada instrucción.</p></details>
-<details><summary>¿Quién inventó esto?</summary><p>Fue una combinación de aportes. La ingeniera Lauren Tan escribió que tu instrucción «debe sonar un poco descabellada». Felix Rieseberg, que trabaja en Claude en Anthropic, distinguió cuatro tipos de ambición. Y Tobi Lütke, CEO de Shopify, contó qué había pedido un amigo. El kit reúne los tres aportes y añade una forma de medir el resultado y un freno.</p></details>
+<details><summary>¿Quién inventó esto?</summary><p>Fue una combinación de aportes. La ingeniera Lauren Tan escribió que tu instrucción «debe sonar un poco descabellada». Felix Rieseberg, que trabaja en Claude en Anthropic, distinguió cuatro tipos de ambición. Y Tobi Lütke, CEO de Shopify, contó su pedido del amigo que ya lo encontró. El kit reúne los tres aportes y añade una forma de medir el resultado y un freno.</p></details>
 <details><summary>¿Y la historia del estudiante que resolvió el problema imposible?</summary><p>Es la historia de George Dantzig. En 1939 llegó tarde a clase y pensó que los dos problemas escritos en el pizarrón eran la tarea. Los resolvió. Eran dos problemas de estadística que seguían sin resolverse. Después dijo que, de haberlo sabido, no lo habría intentado. La idea es la misma: creer que hay una solución cambia hasta dónde buscas.</p></details>
 </div>
 </div></div></section>

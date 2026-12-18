@@ -284,7 +284,7 @@
 .scan [data-at].on{opacity:1}
 .vel{display:grid;gap:12px;margin:16px 0}
 .vel-l{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
-.vel-l i{display:block;height:14px;border-radius:7px;background:var(--fill)}
+.vel-l i{display:block;altitude:14px;border-radius:7px;background:var(--fill)}
 .vel-l b{text-align:right}
 .vel-n{font-weight:700;margin:4px 0 0}
 .alt{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
@@ -307,7 +307,7 @@
 #importantes .questao figure.largo{max-width:560px}
 .copia{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .copia p{margin:0 0 6px;font-size:.85rem}
-.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-height:1.5}
+.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-altitude:1.5}
 .copia-b{padding:.45em 1em;font-size:.85rem}
 @media (max-width:480px){.vel-l{grid-template-columns:96px 1fr 48px}.prof,.alc-g{grid-template-columns:1fr}}
 </style>
@@ -356,11 +356,11 @@
 <ul class="tres-j">
 <li>the prompt expander: you write your usual prompt and get five ambitious versions ready to paste;</li>
 <li>the prompt checker: it scores your prompt from 0 to 5 and tells you what’s missing (the baseline, what needs to keep working, or proof);</li>
-<li>the progress tracker: it measures your results before and after so you can see for yourself how much improved.</li>
+<li>the yardstick: it measures your results before and after so you can see for yourself how much improved.</li>
 </ul>
 <p class="mut">The guide explains the method and includes prompts you can copy. The kit runs on your computer. You can use it offline and without an account.</p>
 <h2 style="margin-top:44px">What is an ambitious prompt?</h2>
-<p class="sub">It asks for a big result. When you say “make it better,” the AI can stop after the first improvement it finds. When you say “make it 100 times better,” the AI has to measure where the problem is and rethink its approach. A big goal without a way to measure it is just a guess. An ambitious prompt has five parts: a big goal, a baseline, what needs to keep working, how to measure success, and an honest account of what’s possible if the goal is out of reach.</p>
+<p class="sub">It asks for a big result. When you say “make it better,” the AI can stop after the first improvement it finds. When you say “make it 100 times better,” the AI has to measure where the problem is and rethink its approach. A big goal without a way to measure it is just a guess. An ambitious prompt has five parts: a big goal, a baseline, what needs to keep working, how to measure success, and an honest account of what’s possible if the goal is out of range.</p>
 
 <p class="analogia"><b>Like in everyday life:</b> Ask a plumber to “take a look at the leak,” and they’ll replace the washer in the faucet. Ask them to “fix the moisture problem in the house,” and they’ll look for the leaking pipe. What you ask for determines how far they look.</p>
 </div></div></section>
@@ -376,16 +376,16 @@
 <article class="pub"><img alt="Man in his store’s office with a dashboard he built without coding" class="quem-img" height="507" loading="lazy" src="../assets/quem-constroi.jpg" width="760"/>
 <h3>You build with AI without coding</h3>
 <p>A spreadsheet, a website, an automation, or sales copy. You get a result, but you feel it could go further. You’re unsure what to ask for.</p>
-<p class="usa">Use height, depth, and reach.</p></article>
+<p class="usa">Use altitude, depth, and range.</p></article>
 <article class="pub"><img alt="Developer in her home office with code and a timing chart behind her" class="quem-img" height="507" loading="lazy" src="../assets/quem-tecnico.jpg" width="760"/>
 <h3>You’re technical and use agents</h3>
 <p>You ask Claude Code or Codex to optimize something, and you get a small improvement. These AI tools can edit files and run programs on your computer. You want a prompt that gets the agent to rethink its approach and use tests to make sure everything still works.</p>
-<p class="usa">Use the scale, the test bench, and the speed prompt.</p></article>
+<p class="usa">Use the yardstick, the test bench, and the speed prompt.</p></article>
 </div>
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="The five prompts in prompts10x, plus a measuring stick and a brake" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="The five prompts in prompts10x, plus a yardstick and a guardrail" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">How it works</p>
 <h2>From a basic prompt to a 10x prompt in 4 steps</h2>
@@ -398,18 +398,18 @@
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>Give your starting number and say what must stay intact</h3></header>
-<div class="quem"><span class="tag">You</span><p>Write one sentence for each: "The website currently loads in 6 seconds" and "Keep the layout the same." Your starting number is the measuring stick. What must stay intact is the brake.</p></div>
-<p class="porque"><span>Why</span> Without a measuring stick, the AI can say "it's better," and you have no way to tell. Without a brake, it can speed things up by breaking what already worked.</p>
+<div class="quem"><span class="tag">You</span><p>Write one sentence for each: "The website currently loads in 6 seconds" and "Keep the layout the same." Your starting number is the yardstick. What must stay intact is the guardrail.</p></div>
+<p class="porque"><span>Why</span> Without a yardstick, the AI can say "it's better," and you have no way to tell. Without a guardrail, it can speed things up by breaking what already worked.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>The kit builds and scores five prompts</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>It gives you five versions of your prompt: speed, height, depth, reach, and the friend who's already found it. The checker gives a score from 0 to 5 and shows what's missing.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It gives you five versions of your prompt: speed, altitude, depth, range, and the friend who's already found it. The checker gives a score from 0 to 5 and shows what's missing.</p></div>
 <p class="porque"><span>Why</span> Each version sends the AI in a different direction. Pick the one that fits your task.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>The AI does the work, and you measure the result</h3></header>
 <div class="quem"><span class="tag ia">The AI</span><p>It takes the more ambitious prompt, looks for the real problem, and reports how far it got. If 10x is out of reach, it tells you what’s possible.</p></div>
-<div class="quem"><span class="tag">You</span><p>Use the same measuring stick to check the result. Your number is what counts.</p></div>
+<div class="quem"><span class="tag">You</span><p>Use the same yardstick to check the result. Your number is what counts.</p></div>
 <p class="porque"><span>Why</span> The AI tends to give its own work a passing grade, sometimes without measuring it. Someone else needs to check the result (see Measured).</p>
 </article>
 </div>
@@ -457,17 +457,17 @@
 <h3>Depth</h3>
 <p class="bom">Work the way the best expert in the field would.</p>
 <p>Saying "act like an expert" only changes the words the AI uses. Ask it to use the same tools an expert would. Give it a goal that seems impossible and call it reasonable. Have it check your assumptions against the raw data. Then verify the result independently.</p>
-<p class="analogia">Like in everyday life: a home cook tastes the food and says, "It’s good." A chef uses a thermometer and a scale, then asks a customer to taste it.</p>
+<p class="analogia">Like in everyday life: a home cook tastes the food and says, "It’s good." A chef uses a thermometer and a yardstick, then asks a customer to taste it.</p>
 <div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>Do ____ the way the world’s best expert in this field would. Use the same tools and methods an expert would use. The goal is ____. Treat it as reasonable and keep going if it seems impossible. Check my assumptions against the raw data. Finally, show me how to verify the result independently.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
 <ul class="chips"><li>tools the best experts use</li><li>independent check</li><li>good for analysis and research</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Reach</span><button data-btn="" type="button">Pause</button></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Range</span><button data-btn="" type="button">Pause</button></div>
 <div class="alc"><p class="alc-n" data-at="1"><s>a report</s> → get executives to make a decision in 30 min</p><div class="alc-g"><span data-at="2">📊 analyst</span><span data-at="3">📰 journalist</span><span data-at="3">✂️ editor</span><span data-at="4">🎬 designer</span></div></div></div>
 <div class="jl-txt">
 <p class="num">Prompt 4</p>
-<h3>Reach</h3>
+<h3>Range</h3>
 <p class="bom">Bring in ideas from other fields.</p>
 <p>Start by turning the noun into a verb. A quarterly report is a document, but its job is to "convince busy people that one thing led to another and get them to make a decision in 30 minutes." Then build your team. If the work had to be amazing, which experts from different fields would you bring in?</p>
 <p class="analogia">Like in everyday life: a heist movie spends half an hour getting the crew together. Each person brings a different skill. Ask the AI to do the same.</p>
@@ -491,7 +491,7 @@
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Speed</th><th>Altitude</th><th>Depth</th><th>Reach</th><th>The friend</th></tr></thead>
+<thead><tr><th></th><th>Speed</th><th>Altitude</th><th>Depth</th><th>Range</th><th>The friend</th></tr></thead>
 <tbody>
 <tr><th>What changes</th><td>the time it takes</td><td>the goal</td><td>the method</td><td>the fields you draw from</td><td>how long the AI keeps looking</td></tr>
 <tr><th>Does it need a number?</th><td>yes</td><td>it helps</td><td>it helps</td><td>no</td><td>yes</td></tr>
@@ -507,7 +507,7 @@
 <h2>Two questions before you ask for 10x</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>What if the AI says it succeeded when it didn’t?</h3>
-<figure class="largo"><img alt="A stopwatch and a scale next to a laptop" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
+<figure class="largo"><img alt="A stopwatch and a yardstick next to a laptop" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
 <p class="sub">Here’s the real risk with a big goal. If you let the AI be the only judge, it can claim success without proof. Without any tests, a prompt like “delete half the code without breaking anything” turns into “delete half the code.”</p>
 <div class="duas">
 <div class="bloco">
@@ -529,7 +529,7 @@
 <div class="questao">
 <h3 class="q-tit"><span>2</span>What if you can’t measure it, like a piece of writing?</h3>
 <figure class="largo"><img alt="Pages of text side by side on a table, with marks showing what to compare" height="507" loading="lazy" src="../assets/q-texto.jpg" width="760"/></figure>
-<p class="sub">It still works. Think of 10x as a direction to aim for. Speed and the friend call for a number. Height, depth, and reach work for things you can’t judge with a stopwatch.</p>
+<p class="sub">It still works. Think of 10x as a direction to aim for. Speed and the friend call for a number. Altitude, depth, and range work for things you can’t judge with a stopwatch.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Compare versions side by side</h3>
@@ -560,7 +560,7 @@
 <div class="bloco">
 <h3>What the kit doesn’t promise</h3>
 <ul class="lista">
-<li><div><strong>A 10-fold speedup.</strong><span>10x is what the prompt asks for. Tobi Lütke reports a 6-fold speedup on code he thought was already optimized. A reply to Lauren Tan’s post reports an 8-fold speedup. In our test, the program had an obvious flaw, and every prompt made it more than 28 times as fast (see Measured).</span></div></li>
+<li><div><strong>A 10x result.</strong><span>10x is what the prompt asks for. Tobi Lütke reports a 6-fold speedup on code he thought was already optimized. A reply to Lauren Tan’s post reports an 8-fold speedup. In our test, the program had an obvious flaw, and every prompt made it more than 28 times as fast (see Measured).</span></div></li>
 <li><div><strong>That it works for everything.</strong><span>A longer prompt won’t help with a simple question like "What’s the capital of France?"</span></div></li>
 <li><div><strong>Lower costs.</strong><span>A longer prompt makes the AI work harder. It takes more time and uses more of your subscription allowance.</span></div></li>
 </ul>
@@ -582,7 +582,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Help me aim higher. Use the method from the prompts10x kit (https://github.com/inematds/prompts10x). An ambitious prompt has five parts: a big goal (10 or 100 times better, not just "a little better"), a baseline (where we are today), what must keep working, proof from before-and-after measurements (have someone else judge the results), and an honest fallback (if the goal is impossible, state the real limit and prove it). If I leave out the baseline or what must keep working, ask me for those details first. Then rewrite my prompt in five versions: speed (make it 100 times better), bigger picture (aim for the goal beyond this task), depth (do it the way a top expert would, using their tools), reach (swap the noun for a verb and put together a team from different fields), and the friend who found a way ("A friend said it could be 10 times better, but I doubt it"). Tell me which of the five best fits my task and why. Wait for me to say yes before you start. If you can run programs here, download the kit into one of my folders and run python3 -m kit ampliar and python3 -m kit conferir. My prompt is: </pre>
+<pre id="pedidoTxt">Help me aim higher. Use the method from the prompts10x kit (https://github.com/inematds/prompts10x). An ambitious prompt has five parts: a big goal (10 or 100 times better, not just "a little better"), a baseline (where we are today), what must keep working, proof from before-and-after measurements (have someone else judge the results), and an honest fallback (if the goal is impossible, state the real limit and prove it). If I leave out the baseline or what must keep working, ask me for those details first. Then rewrite my prompt in five versions: speed (make it 100 times better), altitude (aim for the goal beyond this task), depth (do it the way a top expert would, using their tools), range (swap the noun for a verb and put together a team from different fields), and the friend who found a way ("A friend said it could be 10 times better, and I can't find it"). Tell me which of the five best fits my task and why. Wait for me to say yes before you start. If you can run programs here, download the kit into one of my folders and run python3 -m kit ampliar and python3 -m kit conferir. My prompt is: </pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -623,9 +623,9 @@
 <div class="faq">
 <details><summary>Do I need to code?</summary><p>No. All five prompts are plain text. Copy one, adapt it to your situation, and paste it into the AI. The Python kit is for anyone who wants to generate prompts and measure the results on their computer.</p></details>
 <details><summary>Does this work with ChatGPT and Gemini, or only with Claude?</summary><p>It works with any of them. What matters is how you write the prompt. Felix Rieseberg says his tip works across models, too.</p></details>
-<details><summary>Won’t asking for 100 times more make the AI make things up?</summary><p>It can if you let the AI be the only judge. That’s why every prompt in the kit includes a stopping rule and asks for measurable evidence. You check the number at the end. If the AI falls short, it has to report what it actually achieved.</p></details>
-<details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance because the AI keeps looking longer. The test tool shows how many minutes each prompt takes.</p></details>
-<details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke shared a friend’s prompt. The kit brings those ideas together and adds a way to measure results and a stopping rule.</p></details>
+<details><summary>Won’t asking for 100 times more make the AI make things up?</summary><p>It can if you let the AI be the only judge. That’s why every prompt in the kit includes a guardrail and asks for measurable evidence. You check the number at the end. If the AI falls short, it has to report what it actually achieved.</p></details>
+<details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance because the AI keeps looking longer. Our benchmark shows how many minutes each prompt takes.</p></details>
+<details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke shared a friend’s prompt. The kit brings those ideas together and adds a way to measure results and a guardrail.</p></details>
 <details><summary>What about the student who solved the impossible problem?</summary><p>That was George Dantzig. In 1939, he got to class late, saw two problems on the board, and solved them because he thought they were homework. Both were unsolved problems in statistics. He later said he wouldn’t have tried if he’d known. The same idea applies here. Believing there’s a solution can change how far you look for one.</p></details>
 </div>
 </div></div></section>
