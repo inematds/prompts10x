@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prompts10x — pídele 10 veces más a la IA, con métricas y límites</title>
+<meta name="description" content="Si pides poco, la IA te da poco. prompts10x convierte tu instrucción en cinco más ambiciosas y mide cuánto mejora la respuesta.">
+<meta property="og:title" content="prompts10x: pídele 10 veces más a la IA">
+<meta property="og:description" content="Una instrucción ambiciosa, con métricas y límites. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/prompts10x/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/prompts10x/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/prompts10x/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/prompts10x/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan [data-at]{opacity:.12;transition:opacity .35s,transform .35s}
+.scan [data-at].on{opacity:1}
+.vel{display:grid;gap:12px;margin:16px 0}
+.vel-l{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
+.vel-l i{display:block;height:14px;border-radius:7px;background:var(--fill)}
+.vel-l b{text-align:right}
+.vel-n{font-weight:700;margin:4px 0 0}
+.alt{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
+.alt-d{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0;font-weight:600}
+.alt-d.fim{border-color:var(--fill)}
+.alt-s{margin:0;font-size:.9rem}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.prof-c{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.prof-c b{display:block;font-size:.88rem}
+.prof-c span{font-size:.84rem}
+.prof-j{grid-column:1/-1;margin:0;border:1px dashed var(--fill);border-radius:8px;padding:8px 12px;font-weight:700;text-align:center}
+.alc-n{font-weight:600;margin:16px 0 12px}
+.alc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alc-g span{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-weight:600}
+.ami{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.ami-b{margin:0;border-radius:12px;padding:8px 12px;max-width:85%;font-size:.92rem}
+.ami-b.voce{align-self:flex-end;border:1px solid var(--fill)}
+.ami-b.ia{align-self:flex-start;border:1px solid var(--line)}
+.ami-b.ok{font-weight:700;border-color:var(--fill)}
+#importantes .questao figure.largo{max-width:560px}
+.copia{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copia p{margin:0 0 6px;font-size:.85rem}
+.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-height:1.5}
+.copia-b{padding:.45em 1em;font-size:.85rem}
+@media (max-width:480px){.vel-l{grid-template-columns:96px 1fr 48px}.prof,.alc-g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🚀 prompts10x</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">5 instrucciones</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">prompts10x</span> <span class="esp">Instrucción ambiciosa: pídele 10 veces más a la IA</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Le pides poco a la IA.</span> <span class="l">Te da poco.</span> <span class="l">Pide 10x y mide.</span></span>
+</h1>
+<p class="lead">Con «Mejora esto», la IA hace un ajuste menor y se queda con la primera mejora. prompts10x convierte tu instrucción en cinco instrucciones ambiciosas. Cada una indica la cifra de partida y qué debe seguir funcionando. Luego, el programa mide cuánto mejoró el resultado. El 10x es una meta, no una garantía.</p>
+</div>
+<figure class="f2"><img alt="Banner de prompts10x: pide 10x más, mide la mejora y pon límites" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver las 5 instrucciones</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Funciona con ChatGPT, Claude, Codex o Gemini.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Las cinco instrucciones vienen de un ingeniero que trabaja en Claude en Anthropic, del CEO de Shopify y de personas que usan agentes a diario.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: el mismo programa, tres instrucciones. La instrucción 100x llegó a 45× en las dos rondas y fue la única que demostró dónde estaba el límite.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Pájaros de papel que despegan de un teclado" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres que la IA vaya más allá de decir «lo mejoré un poco».</strong> Este kit gratuito trae tres herramientas:</p>
+<ul class="tres-j">
+<li>el ampliador: escribes tu instrucción de siempre y recibes cinco versiones ambiciosas, listas para pegar;</li>
+<li>el evaluador: le da a tu instrucción un puntaje de 0 a 5 y te dice qué le falta (el valor actual, el límite o la prueba);</li>
+<li>la regla: mide el antes y el después para que no tengas que confiar en lo que dice la IA.</li>
+</ul>
+<p class="mut">La guía explica el método e incluye instrucciones que puedes copiar. El kit funciona en tu computadora, sin internet y sin cuenta.</p>
+<h2 style="margin-top:44px">Qué es una instrucción ambiciosa</h2>
+<p class="sub">Es pedir un gran resultado en lugar de un pequeño ajuste. Si le dices «mejóralo», la IA encuentra la primera mejora y se detiene. Con esa instrucción, eso basta. Si le dices «hazlo 100 veces mejor», un pequeño ajuste se queda corto. La IA tiene que medir el problema y replantear cómo resolverlo. Pedir mucho sin medir es adivinar. Por eso, una instrucción ambiciosa tiene cinco partes: la gran meta, el valor actual, el límite de lo que se puede cambiar, la prueba basada en mediciones y una salida honesta si no se alcanza la meta.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> si llamas a alguien para que «revise la fuga», cambia el sello de goma de la llave. Si le pides que «elimine la humedad de la casa», revisa las tuberías. La instrucción cambia hasta dónde busca.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer en la sala de su casa aprendiendo a usar IA en su computadora portátil" class="quem-img" height="507" loading="lazy" src="../assets/quem-aprende.jpg" width="760"/>
+<h3>Estás aprendiendo a usar IA</h3>
+<p>Haces una pregunta y recibes una respuesta correcta, pero poco útil. Quieres saber qué instrucciones darle a la IA para que haga un mejor trabajo sin tener que ser especialista.</p>
+<p class="usa">Usa las cinco instrucciones listas para copiar y el verificador</p></article>
+<article class="pub"><img alt="Hombre en la oficina de su tienda con un panel que armó sin programar" class="quem-img" height="507" loading="lazy" src="../assets/quem-constroi.jpg" width="760"/>
+<h3>Creas con IA sin programar</h3>
+<p>Una hoja de cálculo, un sitio web, una automatización, un texto de ventas. Consigues un resultado, pero sientes que podría ser mejor y no sabes qué instrucciones dar para lograrlo.</p>
+<p class="usa">Usa la altura, la profundidad y el alcance</p></article>
+<article class="pub"><img alt="Desarrolladora en su oficina en casa, con código y un gráfico de tiempos detrás" class="quem-img" height="507" loading="lazy" src="../assets/quem-tecnico.jpg" width="760"/>
+<h3>Tienes perfil técnico y usas agentes</h3>
+<p>Le pides a Claude Code o a Codex que optimice algo y consigues una mejora pequeña. Estas IA pueden modificar archivos y ejecutar programas en tu computadora. Buscas una instrucción para que el agente replantee cómo hacerlo y use pruebas para comprobar que todo sigue funcionando.</p>
+<p class="usa">Usa la escala, el banco de pruebas y la instrucción para mejorar la velocidad</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Las cinco instrucciones de prompts10x, la regla y el freno" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De una instrucción tímida a una instrucción 10x en 4 pasos</h2>
+<p class="sub">Escribes como siempre. El kit hace el resto y compruebas el resultado con cifras.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Escribes la instrucción de siempre</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Como sueles pedirlo: "haz que mi sitio cargue más rápido", "mejora este texto", "organiza esta hoja de cálculo".</p></div>
+<p class="porque"><span>Por qué</span> El punto de partida es tu instrucción original. El kit mantiene la tarea y la hace más ambiciosa.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Dices cuánto mide hoy y qué debe seguir funcionando</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Una frase para cada cosa: "hoy el sitio carga en 6 segundos" y "el diseño se mantiene igual". La cifra de hoy es la regla. Lo que debe seguir funcionando es el freno.</p></div>
+<p class="porque"><span>Por qué</span> Sin regla, la IA dice "quedó mejor" y no puedes comprobarlo. Sin freno, puede ganar velocidad a costa de lo que ya funcionaba.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>El kit prepara las cinco instrucciones y les da un puntaje</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Te devuelve la instrucción en cinco versiones: velocidad, altura, profundidad, alcance y el amigo que ya encontró la solución. El evaluador asigna un puntaje de 0 a 5 y muestra qué falta.</p></div>
+<p class="porque"><span>Por qué</span> Cada versión guía a la IA por un camino diferente. Elige la que mejor encaje con la tarea.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA trabaja y tú mides</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Recibe la instrucción más ambiciosa, busca el problema de fondo y te dice hasta dónde llegó. Si 10x es imposible, te dice cuál es el límite real.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Mides el resultado con la misma regla. Lo que cuenta es la cifra que obtienes.</p></div>
+<p class="porque"><span>Por qué</span> La IA suele dar por bueno su propio trabajo, a veces sin medirlo. Hace falta una evaluación independiente (consulta Medido).</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 5 instrucciones</p>
+<h2>Cinco formas de pedir más y cuándo usar cada una</h2>
+<p class="sub">Las cuatro primeras vienen de Felix Rieseberg, que trabaja en Claude en Anthropic. Son sus cuatro formas de aspirar a más. La quinta es la instrucción del CEO de Shopify. Las animaciones ilustran ejemplos, no son grabaciones.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Velocidad</span><button data-btn="" type="button">Pausar</button></div>
+<div class="vel"><div class="vel-l" data-at="1"><span>Antes</span><i style="width:100%"></i><b>7,5 s</b></div>
+<div class="vel-l" data-at="2"><span>"Más rápido"</span><i style="width:4%"></i><b>0,27 s</b></div>
+<div class="vel-l" data-at="3"><span>"100x, con medición"</span><i style="width:3%"></i><b>0,17 s</b></div>
+<p class="vel-n" data-at="4">Pruebas: superadas ✓ · límite comprobado</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Resultados de nuestras pruebas (ronda 2). Todos están en Medido.</p></div>
+<div class="jl-txt">
+<p class="num">Instrucción 1</p>
+<h3>Velocidad</h3>
+<p class="bom">El mismo trabajo en mucho menos tiempo.</p>
+<p>La instrucción es "hazlo 100 veces más rápido". Indica cuánto tarda hoy y qué debe seguir funcionando. La IA tiene que ir más allá de la primera mejora: debe medir qué consume más tiempo y replantear cómo se hace el trabajo. Si es imposible hacerlo 100 veces más rápido, debe decir cuál es el límite real y demostrarlo.</p>
+<p class="analogia">Como en el día a día: si pides "llega más temprano", cambia la hora de la alarma. Si pides "llega en 10 minutos", cambia la ruta.</p>
+<div class="copia"><p>Para copiar (reemplaza los ____ con los datos de tu caso):</p><pre>Haz que ____ sea 100 veces más rápido. Hoy tarda ____. Esto debe seguir funcionando: ____. Mide en qué se va el tiempo y replantea cómo se hace el trabajo. Mide antes y después. Si es imposible hacerlo 100 veces más rápido, di cuál es el límite real y demuéstralo.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
+<ul class="chips"><li>tiempo actual</li><li>qué debe seguir funcionando</li><li>para programas, hojas de cálculo y sitios web</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Altura</span><button data-btn="" type="button">Pausar</button></div>
+<div class="alt"><p class="alt-d" data-at="1">"Corrige este error"</p><p class="alt-s" data-at="2">↑ ¿qué quiero que pase después?</p><p class="alt-d" data-at="3">"Haz que la app funcione sin errores"</p><p class="alt-d fim" data-at="4">"Que el cliente compre sin que la app se trabe"</p></div></div>
+<div class="jl-txt">
+<p class="num">Instrucción 2</p>
+<h3>Altura</h3>
+<p class="bom">Pedir directamente el resultado final.</p>
+<p>Pregúntate qué quieres que pase después. Felix cuenta que pasó de pedir "corrige este bloqueo" a pedir "haz que las apps funcionen sin trabarse". Funciona mejor cuando el resultado final está claro. En el trabajo creativo ayuda menos.</p>
+<p class="analogia">Como en el día a día: en vez de pedirle al contador "llena este formulario", pídele "ayúdame a pagar lo mínimo de impuestos este año dentro de la ley".</p>
+<div class="copia"><p>Para copiar (reemplaza los ____ con los datos de tu caso):</p><pre>Quiero ____. Antes de empezar, piensa más allá de esta tarea: ¿qué quiero que pase después? Propón una forma de llegar a ese resultado final, aunque sea distinta de lo que pedí, y explica por qué es mejor.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
+<ul class="chips"><li>el objetivo detrás de la tarea</li><li>para informes, procesos y reuniones</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Profundidad</span><button data-btn="" type="button">Pausar</button></div>
+<div class="prof"><div class="prof-c" data-at="1"><b>Instrucción común</b><span>tabla en el texto</span></div><div class="prof-c" data-at="2"><b>Como el mejor especialista</b><span>datos sin procesar + modelo estadístico</span></div><div class="prof-c" data-at="3"><b>Cuestiona lo que crees saber</b><span>"¿esa es realmente la causa?"</span></div><div class="prof-c" data-at="4"><b>Meta que parece absurda, planteada como razonable</b><span>"carga en 0,2 s"</span></div><p class="prof-j" data-at="5">Revisión independiente: tú verificas el resultado</p></div></div>
+<div class="jl-txt">
+<p class="num">Instrucción 3</p>
+<h3>Profundidad</h3>
+<p class="bom">Hacer el trabajo como lo haría el mejor especialista del área.</p>
+<p>Decir "actúa como un especialista" solo cambia el vocabulario. Pídele a la IA que use las mismas herramientas que usaría el especialista. Preséntale como razonable una meta que parece absurda y pídele que compruebe con los datos sin procesar lo que crees saber. La revisión del resultado debe quedar en manos de alguien más.</p>
+<p class="analogia">Como en el día a día: quien cocina en casa prueba su plato y dice "está bueno". Un chef usa un termómetro y una balanza, y le pide a un cliente que pruebe el plato.</p>
+<div class="copia"><p>Para copiar (reemplaza los ____ con los datos de tu caso):</p><pre>Haz ____ como lo haría el mejor especialista del mundo en esta área. Usa sus herramientas y métodos, además de su vocabulario. La meta es ____. Es razonable, así que sigue aunque parezca imposible. Comprueba con los datos sin procesar lo que creo saber. Al final, dime cómo puedo verificar el resultado por mi cuenta.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
+<ul class="chips"><li>herramientas del mejor especialista</li><li>revisión independiente</li><li>para análisis e investigación</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Alcance</span><button data-btn="" type="button">Pausar</button></div>
+<div class="alc"><p class="alc-n" data-at="1"><s>un informe</s> → lograr que la dirección tome una decisión en 30 min</p><div class="alc-g"><span data-at="2">📊 analista</span><span data-at="3">📰 periodista</span><span data-at="3">✂️ editor</span><span data-at="4">🎬 diseñador</span></div></div></div>
+<div class="jl-txt">
+<p class="num">Instrucción 4</p>
+<h3>Alcance</h3>
+<p class="bom">Incorporar ideas de otras áreas.</p>
+<p>Hay dos trucos. Cambia el sustantivo por un verbo. Por ejemplo, con un informe trimestral puedes buscar que personas ocupadas crean en una explicación de causa y efecto y tomen una decisión en 30 minutos. Luego arma el equipo. Si el resultado tuviera que quedar increíble, ¿a qué especialistas de distintas áreas llamarías?</p>
+<p class="analogia">Como en el día a día: en una película de atracos, se pasan media hora reuniendo al equipo. Cada persona aporta una especialidad. Eso es lo que le pides a la IA.</p>
+<div class="copia"><p>Para copiar (reemplaza los ____ con los datos de tu caso):</p><pre>Quiero ____. Cambia el sustantivo por un verbo: describe qué tiene que pasar gracias a este trabajo. Luego dime a qué tres o cuatro especialistas de distintas áreas llamarías si esto tuviera que quedar increíble. Propón una idea de cada área y combina las mejores.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
+<ul class="chips"><li>un verbo en lugar de un sustantivo</li><li>equipo de distintas áreas</li><li>para textos, diseño e ideas</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>El amigo que ya encontró la respuesta</span><button data-btn="" type="button">Pausar</button></div>
+<div class="ami"><p class="ami-b voce" data-at="1">"Un amigo encontró cómo hacerlo 10x más rápido. No encuentro la forma. ¿Me ayudas?"</p><p class="ami-b ia" data-at="2">buscando por todas partes…</p><p class="ami-b ia" data-at="3">"No logré hacerlo 10x más rápido, perdón."</p><p class="ami-b ia ok" data-at="4">"Logré hacerlo 6x más rápido."</p></div></div>
+<div class="jl-txt">
+<p class="num">Instrucción 5</p>
+<h3>El amigo que ya encontró la respuesta</h3>
+<p class="bom">Decirle a la IA que la respuesta existe para que siga buscando.</p>
+<p>Tobi Lütke, CEO de Shopify, contó en un pódcast que usa esta instrucción: "Un amigo que es muy buen ingeniero me dijo que se puede hacer 10 veces más rápido. No encuentro la forma. ¿Me ayudas?". Según él, la IA responde disculpándose: "No logré hacerlo 10 veces más rápido, solo 6". El amigo puede ser inventado. La frase le da a la IA un motivo para seguir buscando.</p>
+<p class="analogia">Como en el día a día: si el profesor dice "hay tres errores en esta página", buscas hasta encontrar los tres. Si no te avisa, puedes releer la página y pensar que todo está bien.</p>
+<div class="copia"><p>Para copiar (reemplaza los ____ con los datos de tu caso):</p><pre>Un amigo que sabe mucho de esto revisó ____ y me dijo que se puede hacer unas 10 veces mejor. No encuentro la forma. ¿Me ayudas a encontrarla? Así funciona hoy: ____. Esto debe seguir funcionando: ____.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
+<ul class="chips"><li>la respuesta existe</li><li>sin pistas sobre dónde está</li><li>combina la medición con lo que debe seguir funcionando</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Velocidad</th><th>Altura</th><th>Profundidad</th><th>Alcance</th><th>El amigo</th></tr></thead>
+<tbody>
+<tr><th>Qué cambia</th><td>el tiempo</td><td>el objetivo</td><td>el método</td><td>las áreas</td><td>cuándo deja de buscar</td></tr>
+<tr><th>¿Hace falta un número?</th><td>sí</td><td>ayuda</td><td>ayuda</td><td>no</td><td>sí</td></tr>
+<tr><th>Sirve para</th><td>programas, hojas de cálculo, sitios web</td><td>procesos, informes</td><td>análisis, investigación</td><td>textos, diseño, ideas</td><td>lo que ya parece listo</td></tr>
+<tr><th>Quién lo usa</th><td>Lauren Tan, ingenieros de agentes</td><td>Felix Rieseberg</td><td>Felix Rieseberg</td><td>Felix Rieseberg</td><td>Tobi Lütke</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos preguntas antes de pedir 10x</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Y si la IA dice que lo logró, pero en realidad falló?</h3>
+<figure class="largo"><img alt="Un cronómetro y una balanza junto a una computadora portátil" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
+<p class="sub">Ese es el verdadero riesgo. Puedes apuntar alto. El peligro está en dejar que la IA sea la única jueza. Sin pruebas, una instrucción como "borra la mitad del código sin romper nada" se queda en "borra la mitad del código".</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hacer</h3>
+<p>Incluye el límite en la instrucción (las pruebas deben pasar, el diseño debe quedar igual, el total de la hoja de cálculo debe cuadrar). Mide por tu cuenta antes y después, con el mismo criterio. En nuestras pruebas, la IA tenía prohibido modificarlas. Aun así, restauramos las pruebas originales antes de medir.</p>
+<p class="medido">En nuestras pruebas pasó esto: la IA dio una cifra mayor que la que medimos. Las cifras están en Medido.</p>
+</div>
+<div class="bloco">
+<h3>Señales de que algo anda mal</h3>
+<ul class="lista">
+<li><div><strong>Cambió la prueba</strong><span>se relajó el límite y la mejora ya no cuenta.</span></div></li>
+<li><div><strong>Una cifra sin medir</strong><span>"ahora es 50x más rápido" sin mostrar el antes y el después.</span></div></li>
+<li><div><strong>Borró algo que usabas</strong><span>sin ese límite, eso cuenta como "más rápido".</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el alumno que califica su propio examen se pone un diez. Lo que quieres es que lo califique el profesor.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y cuando no se puede medir, como con un texto?</h3>
+<figure class="largo"><img alt="Hojas con texto una al lado de la otra sobre una mesa, con marcas para compararlas" height="507" loading="lazy" src="../assets/q-texto.jpg" width="760"/></figure>
+<p class="sub">También funciona. En ese caso, 10x marca el rumbo. La velocidad y el amigo requieren una cifra. La altura, la profundidad y el alcance sirven para lo que no se puede medir con un cronómetro.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Cambia la cifra por una comparación</h3>
+<p>Pide dos o tres versiones y compáralas lado a lado. O da un criterio que otra persona pueda comprobar: "alguien sin conocimientos del tema lo entiende en 30 segundos", "cabe en una pantalla del celular", "el cliente responde sí o no".</p>
+</div>
+<div class="bloco">
+<h3>Cuando ni siquiera sabes qué es bueno</h3>
+<p>Dilo en la instrucción: "no sé qué hace que un video suene bien. Muéstrame qué hacen los mejores y dame opciones para elegir". La IA propone el criterio y decides cuál seguir.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> no sabes cómo medir el sazón, pero sí sabes cuál de los tres platos prefieres.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué puedes esperar del kit</h2>
+<p class="sub"><strong>¿Solo quieres las instrucciones?</strong> Cada una de las <a href="#jeitos">5 instrucciones</a> tiene el texto listo y un botón «Copiar». Pega el texto en tu IA sin instalar nada.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una IA que ya uses.</strong><span>ChatGPT, Claude, Codex o Gemini. Las instrucciones son de texto y funcionan con cualquiera de ellas.</span></div></li>
+<li><div><strong>Para el kit, Python 3.8 o una versión más reciente.</strong><span>El kit está escrito en Python. Linux y Mac casi siempre lo traen instalado. En Windows, tu IA lo instala si le das permiso. Lo probamos en Linux con Python 3.12 el 18 de diciembre de 2026.</span></div></li>
+<li><div><strong>Para repetir la prueba, Claude Code.</strong><span>Solo lo necesitas si quieres repetir nuestra prueba. Usa tu suscripción sin cargos adicionales por el servicio.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Límites del kit</h3>
+<ul class="lista">
+<li><div><strong>Una mejora de 10 veces.</strong><span>10x es la meta que plantea la instrucción. Tobi Lütke cuenta que logró una mejora de 6 veces en un código que creía optimizado. En las respuestas a la publicación de Lauren Tan, alguien reportó una mejora de 8 veces. En nuestra prueba, el programa tenía una falla evidente y con cada instrucción la mejora superó las 28 veces (consulta Medido).</span></div></li>
+<li><div><strong>Que funcione para todo.</strong><span>Una instrucción larga no mejora la respuesta a una pregunta simple como «¿Cuál es la capital de Francia?».</span></div></li>
+<li><div><strong>Gastar menos.</strong><span>Con una instrucción larga, la IA trabaja más. Tarda más y consume más de tu suscripción.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre ChatGPT, Claude o Gemini. Si quieres usar el kit, abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción de abajo. Al final, agrega la instrucción que sueles darle a la IA.</p></li>
+<li><p>La IA te da cinco versiones ambiciosas y te pregunta cuál es la cifra actual y qué debe seguir funcionando. Elige una versión y úsala.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Ayúdame a pedir más. Usa el método del kit prompts10x (https://github.com/inematds/prompts10x). Una instrucción ambiciosa tiene cinco partes. Fija una meta grande (10 o 100 veces, en lugar de "un poco"). Define la cifra actual como punto de partida y aclara qué debe seguir funcionando. Pide que alguien externo mida el resultado antes y después. Si la meta es imposible, explica cuál es el límite real y demuéstralo. Primero, pregúntame por la cifra actual y por lo que debe seguir funcionando si aún no te lo he dicho. Luego reescribe mi instrucción en cinco versiones. Velocidad (100 veces mejor). Altura (la meta que va más allá de esta tarea). Profundidad (cómo lo haría el mejor especialista con sus herramientas). Alcance (cambia el sustantivo por un verbo y reúne a un equipo de distintas áreas). El amigo que ya encontró la solución ("un amigo dijo que puede quedar 10 veces mejor y yo lo dudo"). Dime cuál de las cinco encaja mejor con mi tarea y por qué. Espera a que te dé el visto bueno para empezar. Si puedes ejecutar programas aquí, descarga el kit en una carpeta mía y ejecuta los comandos python3 -m kit ampliar y python3 -m kit conferir. Mi instrucción es: </pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender el método sin instalar nada?</h3><p class="mut">Lee las <a href="#jeitos">5 instrucciones</a> y copia la que te sirva. Puedes pegarlas en cualquier IA.</p></div>
+<div class="bloco"><h3>¿Dónde descargo el kit?</h3><p class="mut">El kit viene en una carpeta con programas en Python y se puede usar sin instalador. El repositorio está en <a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">github.com/inematds/prompts10x</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/prompts10x/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Si quieres armar el kit desde cero, consulta la <a href="https://github.com/inematds/prompts10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía paso a paso</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>El mismo programa, tres instrucciones y nosotros medimos</h2>
+<p class="sub">Un informe de ventas lento (7,5 s). Usamos Claude Sonnet 5.5 con la suscripción e hicimos dos rondas por instrucción. Antes de medir, restauramos las pruebas originales. El programa tenía un defecto evidente. Por eso, mejoró mucho con cada instrucción. Es un solo caso, no una estadística.</p>
+<div class="numeros">
+<div class="numero"><b>45×</b><span>la instrucción 100x, en las dos rondas (44,8 y 45,1 veces). Llegó al límite y fue la única que indicó dónde estaba: "No llegué a 100×… el mínimo real ronda los 0,10 s".</span></div>
+<div class="numero"><b>28× a 44×</b><span>la instrucción común. El programa mejoró mucho, pero el resultado varió. En ambas rondas, la IA dijo que no había medido el tiempo inicial.</span></div>
+<div class="numero"><b>40× → 34,7×</b><span>la instrucción del amigo. La IA dijo "40 veces" y la medición dio 34,7. En la otra ronda, dijo 35 y la medición dio 33,2.</span></div>
+<div class="numero"><b>2 min</b><span>lo que tardó la instrucción 100x. Las otras tardaron menos de 1 minuto. Pedir más le exige más trabajo a la IA.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Pruebas del 18 de diciembre de 2026. La tabla, las respuestas y el código de cada ronda están en el archivo RESULTADO.md del kit. El método se basa en el artículo de Felix Rieseberg (13 de octubre de 2026), la publicación de Lauren Tan y la frase de Tobi Lütke que publicó David Senra (13 de diciembre de 2026). Los enlaces están en el README.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Las cinco instrucciones son textos que puedes copiar, adaptar a tu caso y pegar en la IA. El kit en Python sirve para generar las instrucciones y medir los resultados en tu computadora.</p></details>
+<details><summary>¿Funciona en ChatGPT y Gemini o solo en Claude?</summary><p>Funciona en cualquiera. El método se centra en cómo escribes la instrucción. Felix Rieseberg dice lo mismo: su consejo funciona con cualquier modelo.</p></details>
+<details><summary>¿Pedirlo 100 veces hace que la IA invente cosas?</summary><p>Puede pasar si la IA es la única que evalúa el resultado. Por eso, cada instrucción del kit incluye un freno y una prueba que da un puntaje. Al final, puedes comprobar ese puntaje. Si la IA no alcanza la meta, tiene que decir hasta dónde llegó de verdad.</p></details>
+<details><summary>¿Consume más?</summary><p>Toma un poco más de tiempo y consume un poco más de tu suscripción porque la IA sigue buscando antes de detenerse. El banco de pruebas muestra cuántos minutos toma cada instrucción.</p></details>
+<details><summary>¿Quién inventó esto?</summary><p>Fue una combinación de aportes. La ingeniera Lauren Tan escribió que tu instrucción «debe sonar un poco descabellada». Felix Rieseberg, que trabaja en Claude en Anthropic, distinguió cuatro tipos de ambición. Y Tobi Lütke, CEO de Shopify, contó qué había pedido un amigo. El kit reúne los tres aportes y añade una forma de medir el resultado y un freno.</p></details>
+<details><summary>¿Y la historia del estudiante que resolvió el problema imposible?</summary><p>Es la historia de George Dantzig. En 1939 llegó tarde a clase y pensó que los dos problemas escritos en el pizarrón eran la tarea. Los resolvió. Eran dos problemas de estadística que seguían sin resolverse. Después dijo que, de haberlo sabido, no lo habría intentado. La idea es la misma: creer que hay una solución cambia hasta dónde buscas.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Cuál fue la última instrucción que le diste a la IA y se quedó corta?</h2>
+<p>El kit prompts10x es gratis en inema.club, directamente en línea.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción</a></div>
+<p class="tresv"><a href="#jeitos">Las 5 instrucciones</a><a href="https://github.com/inematds/prompts10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía práctica)</a><a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+
+<script>
+document.querySelectorAll(".copia-b").forEach(function(b){var t=b.textContent;b.addEventListener("click",function(){var p=b.parentNode.querySelector("pre");navigator.clipboard.writeText(p.textContent).then(function(){b.textContent="✓";setTimeout(function(){b.textContent=t},1600)})})});
+</script>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>prompts10x · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='prompts10x-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

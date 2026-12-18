@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prompts10x — ask 10 times more of AI, with clear limits and a way to measure results</title>
+<meta name="description" content="When you ask for little, the AI gives you little. prompts10x turns your prompt into five ambitious prompts and measures how much better the AI does.">
+<meta property="og:title" content="prompts10x: ask 10 times more of AI">
+<meta property="og:description" content="An ambitious prompt with clear limits and a way to measure results. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/prompts10x/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/prompts10x/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/prompts10x/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/prompts10x/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan [data-at]{opacity:.12;transition:opacity .35s,transform .35s}
+.scan [data-at].on{opacity:1}
+.vel{display:grid;gap:12px;margin:16px 0}
+.vel-l{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
+.vel-l i{display:block;height:14px;border-radius:7px;background:var(--fill)}
+.vel-l b{text-align:right}
+.vel-n{font-weight:700;margin:4px 0 0}
+.alt{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
+.alt-d{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0;font-weight:600}
+.alt-d.fim{border-color:var(--fill)}
+.alt-s{margin:0;font-size:.9rem}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.prof-c{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.prof-c b{display:block;font-size:.88rem}
+.prof-c span{font-size:.84rem}
+.prof-j{grid-column:1/-1;margin:0;border:1px dashed var(--fill);border-radius:8px;padding:8px 12px;font-weight:700;text-align:center}
+.alc-n{font-weight:600;margin:16px 0 12px}
+.alc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alc-g span{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-weight:600}
+.ami{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.ami-b{margin:0;border-radius:12px;padding:8px 12px;max-width:85%;font-size:.92rem}
+.ami-b.voce{align-self:flex-end;border:1px solid var(--fill)}
+.ami-b.ia{align-self:flex-start;border:1px solid var(--line)}
+.ami-b.ok{font-weight:700;border-color:var(--fill)}
+#importantes .questao figure.largo{max-width:560px}
+.copia{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copia p{margin:0 0 6px;font-size:.85rem}
+.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-height:1.5}
+.copia-b{padding:.45em 1em;font-size:.85rem}
+@media (max-width:480px){.vel-l{grid-template-columns:96px 1fr 48px}.prof,.alc-g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🚀 prompts10x</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">5 prompts</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">prompts10x</span> <span class="esp">Ambitious prompt: ask AI for 10 times more</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You ask too little of AI.</span> <span class="l">It gives you little.</span> <span class="l">Ask 10x more and measure.</span></span>
+</h1>
+<p class="lead">"Make this better" gets you a small tweak. The AI stops at the first improvement. prompts10x turns your prompt into five ambitious prompts. Each includes your starting number and what needs to keep working. It also measures how much the AI actually improved. The 10x is what you ask for. Results can vary.</p>
+</div>
+<figure class="f2"><img alt="prompts10x banner: ask for 10x more, measure gains, and set limits" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See the 5 prompts</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. Works with ChatGPT, Claude, Codex, or Gemini.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The five prompts come from a Claude engineer at Anthropic, the CEO of Shopify, and people who use AI agents every day.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: same program, three prompts. The 100x prompt reached 45× in both rounds and was the only one that proved where the limit was.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Paper birds taking off from a keyboard" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want the AI to do more than make a small improvement.</strong> This free kit gives you three tools:</p>
+<ul class="tres-j">
+<li>the prompt expander: you write your usual prompt and get five ambitious versions ready to paste;</li>
+<li>the prompt checker: it scores your prompt from 0 to 5 and tells you what’s missing (the baseline, what needs to keep working, or proof);</li>
+<li>the progress tracker: it measures your results before and after so you can see for yourself how much improved.</li>
+</ul>
+<p class="mut">The guide explains the method and includes prompts you can copy. The kit runs on your computer. You can use it offline and without an account.</p>
+<h2 style="margin-top:44px">What is an ambitious prompt?</h2>
+<p class="sub">It asks for a big result. When you say “make it better,” the AI can stop after the first improvement it finds. When you say “make it 100 times better,” the AI has to measure where the problem is and rethink its approach. A big goal without a way to measure it is just a guess. An ambitious prompt has five parts: a big goal, a baseline, what needs to keep working, how to measure success, and an honest account of what’s possible if the goal is out of reach.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> Ask a plumber to “take a look at the leak,” and they’ll replace the washer in the faucet. Ask them to “fix the moisture problem in the house,” and they’ll look for the leaking pipe. What you ask for determines how far they look.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Woman learning to use AI on her laptop in her living room" class="quem-img" height="507" loading="lazy" src="../assets/quem-aprende.jpg" width="760"/>
+<h3>You’re learning to use AI</h3>
+<p>You ask a question and get an answer that’s correct but bland. You want to know what to ask to get more out of AI without having to be an expert.</p>
+<p class="usa">Use the five prompts you can copy and the checker.</p></article>
+<article class="pub"><img alt="Man in his store’s office with a dashboard he built without coding" class="quem-img" height="507" loading="lazy" src="../assets/quem-constroi.jpg" width="760"/>
+<h3>You build with AI without coding</h3>
+<p>A spreadsheet, a website, an automation, or sales copy. You get a result, but you feel it could go further. You’re unsure what to ask for.</p>
+<p class="usa">Use height, depth, and reach.</p></article>
+<article class="pub"><img alt="Developer in her home office with code and a timing chart behind her" class="quem-img" height="507" loading="lazy" src="../assets/quem-tecnico.jpg" width="760"/>
+<h3>You’re technical and use agents</h3>
+<p>You ask Claude Code or Codex to optimize something, and you get a small improvement. These AI tools can edit files and run programs on your computer. You want a prompt that gets the agent to rethink its approach and use tests to make sure everything still works.</p>
+<p class="usa">Use the scale, the test bench, and the speed prompt.</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The five prompts in prompts10x, plus a measuring stick and a brake" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From a basic prompt to a 10x prompt in 4 steps</h2>
+<p class="sub">Write your prompt as usual. The kit does the rest, and you check the results with a number.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Write your usual prompt</h3></header>
+<div class="quem"><span class="tag">You</span><p>Ask the way you normally do: "make my website faster," "improve this text," or "organize this spreadsheet."</p></div>
+<p class="porque"><span>Why</span> The kit starts with your actual prompt and makes the task more ambitious.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Give your starting number and say what must stay intact</h3></header>
+<div class="quem"><span class="tag">You</span><p>Write one sentence for each: "The website currently loads in 6 seconds" and "Keep the layout the same." Your starting number is the measuring stick. What must stay intact is the brake.</p></div>
+<p class="porque"><span>Why</span> Without a measuring stick, the AI can say "it's better," and you have no way to tell. Without a brake, it can speed things up by breaking what already worked.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The kit builds and scores five prompts</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It gives you five versions of your prompt: speed, height, depth, reach, and the friend who's already found it. The checker gives a score from 0 to 5 and shows what's missing.</p></div>
+<p class="porque"><span>Why</span> Each version sends the AI in a different direction. Pick the one that fits your task.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>The AI does the work, and you measure the result</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It takes the more ambitious prompt, looks for the real problem, and reports how far it got. If 10x is out of reach, it tells you what’s possible.</p></div>
+<div class="quem"><span class="tag">You</span><p>Use the same measuring stick to check the result. Your number is what counts.</p></div>
+<p class="porque"><span>Why</span> The AI tends to give its own work a passing grade, sometimes without measuring it. Someone else needs to check the result (see Measured).</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 5 prompts</p>
+<h2>Five ways to ask for more and when to use each one</h2>
+<p class="sub">The first four come from Felix Rieseberg, who works on Claude at Anthropic. He calls them his four ambitions. The fifth prompt comes from Shopify’s CEO. The animations illustrate how each prompt works.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Speed</span><button data-btn="" type="button">Pause</button></div>
+<div class="vel"><div class="vel-l" data-at="1"><span>Before</span><i style="width:100%"></i><b>7.5 s</b></div>
+<div class="vel-l" data-at="2"><span>"Faster"</span><i style="width:4%"></i><b>0.27 s</b></div>
+<div class="vel-l" data-at="3"><span>"100x, with proof"</span><i style="width:3%"></i><b>0.17 s</b></div>
+<p class="vel-n" data-at="4">Tests pass ✓ · limit verified</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Results from our own tests (round 2). See Measured for all the numbers.</p></div>
+<div class="jl-txt">
+<p class="num">Prompt 1</p>
+<h3>Speed</h3>
+<p class="bom">Get the same work done in much less time.</p>
+<p>Ask the AI to "make it 100 times faster." Give it the current time and tell it what must keep working. Have it measure where the time goes and rethink its approach beyond the first improvement. If a 100-fold speedup is impossible, have it show you the real limit and back it up.</p>
+<p class="analogia">Like in everyday life: "Get here earlier" might make someone set an earlier alarm. "Get here in 10 minutes" makes them rethink the route.</p>
+<div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>Make ____ 100 times faster. It currently takes ____. Keep this working: ____. Measure where the time goes and rethink how to do the work. Measure the time before and after. If a 100-fold speedup is impossible, show me the real limit and prove it.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
+<ul class="chips"><li>includes the current time</li><li>says what must keep working</li><li>good for programs, spreadsheets, and websites</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Altitude</span><button data-btn="" type="button">Pause</button></div>
+<div class="alt"><p class="alt-d" data-at="1">"Fix this bug"</p><p class="alt-s" data-at="2">↑ What do I want to happen next?</p><p class="alt-d" data-at="3">"Keep the app running smoothly"</p><p class="alt-d fim" data-at="4">"Let customers check out without getting stuck"</p></div></div>
+<div class="jl-txt">
+<p class="num">Prompt 2</p>
+<h3>Altitude</h3>
+<p class="bom">Ask for the outcome you want.</p>
+<p>Ask yourself what you want to happen after the task is done. Felix used to ask the AI to "fix this crash." Now he asks it to "keep the apps from crashing." This works best when you have a clear outcome in mind. It works less well for creative work.</p>
+<p class="analogia">Like in everyday life: you could ask your accountant to "fill out this form." Or you could ask them to "help me pay as little tax as I legally can this year."</p>
+<div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>I want ____. Before you start, think about the goal behind this task. What do I want to happen next? Suggest the best way to reach that outcome, even if it means taking a different approach. Show me why it works better.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
+<ul class="chips"><li>the goal behind the task</li><li>good for reports, processes, and meetings</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Depth</span><button data-btn="" type="button">Pause</button></div>
+<div class="prof"><div class="prof-c" data-at="1"><b>Typical prompt</b><span>a table in the text</span></div><div class="prof-c" data-at="2"><b>Use the best expert’s tools</b><span>raw data + statistical model</span></div><div class="prof-c" data-at="3"><b>Challenge your assumptions</b><span>"Is that really the cause?"</span></div><div class="prof-c" data-at="4"><b>Call a seemingly impossible goal reasonable</b><span>"Loads in 0.2 s"</span></div><p class="prof-j" data-at="5">Independent check: you verify the result</p></div></div>
+<div class="jl-txt">
+<p class="num">Prompt 3</p>
+<h3>Depth</h3>
+<p class="bom">Work the way the best expert in the field would.</p>
+<p>Saying "act like an expert" only changes the words the AI uses. Ask it to use the same tools an expert would. Give it a goal that seems impossible and call it reasonable. Have it check your assumptions against the raw data. Then verify the result independently.</p>
+<p class="analogia">Like in everyday life: a home cook tastes the food and says, "It’s good." A chef uses a thermometer and a scale, then asks a customer to taste it.</p>
+<div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>Do ____ the way the world’s best expert in this field would. Use the same tools and methods an expert would use. The goal is ____. Treat it as reasonable and keep going if it seems impossible. Check my assumptions against the raw data. Finally, show me how to verify the result independently.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
+<ul class="chips"><li>tools the best experts use</li><li>independent check</li><li>good for analysis and research</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Reach</span><button data-btn="" type="button">Pause</button></div>
+<div class="alc"><p class="alc-n" data-at="1"><s>a report</s> → get executives to make a decision in 30 min</p><div class="alc-g"><span data-at="2">📊 analyst</span><span data-at="3">📰 journalist</span><span data-at="3">✂️ editor</span><span data-at="4">🎬 designer</span></div></div></div>
+<div class="jl-txt">
+<p class="num">Prompt 4</p>
+<h3>Reach</h3>
+<p class="bom">Bring in ideas from other fields.</p>
+<p>Start by turning the noun into a verb. A quarterly report is a document, but its job is to "convince busy people that one thing led to another and get them to make a decision in 30 minutes." Then build your team. If the work had to be amazing, which experts from different fields would you bring in?</p>
+<p class="analogia">Like in everyday life: a heist movie spends half an hour getting the crew together. Each person brings a different skill. Ask the AI to do the same.</p>
+<div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>I want ____. Turn the noun into a verb by describing what this needs to make happen. Then tell me which three or four experts from different fields you’d bring in if the work had to be amazing. Take one idea from each field and combine the best ones.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
+<ul class="chips"><li>a verb in place of a noun</li><li>a team from different fields</li><li>good for writing, design, and brainstorming</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>The friend who already found it</span><button data-btn="" type="button">Pause</button></div>
+<div class="ami"><p class="ami-b voce" data-at="1">"A friend found a way to make it 10x faster. I can’t find it. Can you help?"</p><p class="ami-b ia" data-at="2">looking everywhere…</p><p class="ami-b ia" data-at="3">"Sorry, I couldn’t find a 10x speedup."</p><p class="ami-b ia ok" data-at="4">"I got it 6x faster."</p></div></div>
+<div class="jl-txt">
+<p class="num">Prompt 5</p>
+<h3>The friend who already found it</h3>
+<p class="bom">Tell the AI there’s an answer so it keeps looking.</p>
+<p>Shopify CEO Tobi Lütke shared this prompt on a podcast. "A friend of mine who’s a great engineer said there’s a way to make it 10 times faster. I can’t find it. Can you help?" He says the AI comes back with, "Sorry, I couldn’t get it 10 times faster. I only got it 6 times faster." The friend can be made up. The point is to give the AI a reason to keep looking.</p>
+<p class="analogia">Like in everyday life: when a teacher tells you there are three mistakes on a page, you keep looking until you find all three. Without that clue, you might read it again and decide it’s fine.</p>
+<div class="copia"><p>Copy this and replace each ____ with your own details.</p><pre>A friend who’s really good at this looked at ____ and said it could be about 10 times better. I can’t figure out how. Can you help me find a way? Here’s where it stands now: ____. Keep this working: ____.</pre><button class="btn ghost copia-b" type="button">Copy</button></div>
+<ul class="chips"><li>says there’s an answer</li><li>leaves the AI to find it</li><li>pair with measurements and say what must keep working</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Speed</th><th>Altitude</th><th>Depth</th><th>Reach</th><th>The friend</th></tr></thead>
+<tbody>
+<tr><th>What changes</th><td>the time it takes</td><td>the goal</td><td>the method</td><td>the fields you draw from</td><td>how long the AI keeps looking</td></tr>
+<tr><th>Does it need a number?</th><td>yes</td><td>it helps</td><td>it helps</td><td>no</td><td>yes</td></tr>
+<tr><th>Good for</th><td>programs, spreadsheets, and websites</td><td>processes and reports</td><td>analysis and research</td><td>writing, design, and brainstorming</td><td>work that already seems finished</td></tr>
+<tr><th>Who uses it</th><td>Lauren Tan, engineers who build AI agents</td><td>Felix Rieseberg</td><td>Felix Rieseberg</td><td>Felix Rieseberg</td><td>Tobi Lütke</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you ask for 10x</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>What if the AI says it succeeded when it didn’t?</h3>
+<figure class="largo"><img alt="A stopwatch and a scale next to a laptop" height="507" loading="lazy" src="../assets/q-juiz.jpg" width="760"/></figure>
+<p class="sub">Here’s the real risk with a big goal. If you let the AI be the only judge, it can claim success without proof. Without any tests, a prompt like “delete half the code without breaking anything” turns into “delete half the code.”</p>
+<div class="duas">
+<div class="bloco">
+<h3>What to do</h3>
+<p>Spell out what must still be true in the prompt. The tests must pass, the layout must stay the same, or the spreadsheet total must match. Measure the results yourself before and after, using the same method. In our trial, we restored the original tests before measuring, even though the AI left them alone.</p>
+<p class="medido">This happened in our trial. The AI claimed a higher number than we measured. See Measured for the numbers.</p>
+</div>
+<div class="bloco">
+<h3>Signs something is wrong</h3>
+<ul class="lista">
+<li><div><strong>Changed a test</strong><span>the rules changed, so the gain doesn’t count.</span></div></li>
+<li><div><strong>A number with no measurement</strong><span>“it’s 50x faster” without before-and-after results.</span></div></li>
+<li><div><strong>Deleted something you used</strong><span>without clear limits, that counts as “faster.”</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a student who grades their own test gives themselves a ten. You want the teacher to grade it.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>What if you can’t measure it, like a piece of writing?</h3>
+<figure class="largo"><img alt="Pages of text side by side on a table, with marks showing what to compare" height="507" loading="lazy" src="../assets/q-texto.jpg" width="760"/></figure>
+<p class="sub">It still works. Think of 10x as a direction to aim for. Speed and the friend call for a number. Height, depth, and reach work for things you can’t judge with a stopwatch.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Compare versions side by side</h3>
+<p>Ask for two or three versions and compare them side by side. Or set a rule someone else can check. “A beginner can understand it in 30 seconds.” “It fits on one phone screen.” “The customer can answer yes or no.”</p>
+</div>
+<div class="bloco">
+<h3>When you don’t know what good looks like</h3>
+<p>Say so in the prompt. “I don’t know what makes a video sound good. Show me what the best creators do and give me a few options to choose from.” The AI suggests what to look for, and you decide.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> you may have no way to measure how well a dish is seasoned, but you can still pick your favorite of the three.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<p class="sub"><strong>Just want the prompts?</strong> Each of the <a href="#jeitos">5 prompts</a> is ready to copy with the "Copy" button. Paste it into your AI. There’s nothing to install.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>An AI you already use.</strong><span>ChatGPT, Claude, Codex, or Gemini. The prompts are plain text and work with any of them.</span></div></li>
+<li><div><strong>For the kit, Python 3.8 or later.</strong><span>The kit is written in Python. It’s usually already installed on Linux and Mac. On Windows, your AI can install it with your permission. We tested the kit on Linux with Python 3.12 on December 18, 2026.</span></div></li>
+<li><div><strong>For the benchmark, Claude Code.</strong><span>You only need it if you want to repeat our test. It uses your subscription at no extra cost.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>A 10-fold speedup.</strong><span>10x is what the prompt asks for. Tobi Lütke reports a 6-fold speedup on code he thought was already optimized. A reply to Lauren Tan’s post reports an 8-fold speedup. In our test, the program had an obvious flaw, and every prompt made it more than 28 times as fast (see Measured).</span></div></li>
+<li><div><strong>That it works for everything.</strong><span>A longer prompt won’t help with a simple question like "What’s the capital of France?"</span></div></li>
+<li><div><strong>Lower costs.</strong><span>A longer prompt makes the AI work harder. It takes more time and uses more of your subscription allowance.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open ChatGPT, Claude, or Gemini. If you want to run the kit, open Claude Code or Codex in one of your folders.</p></li>
+<li><p>Paste the prompt below and add the prompt you usually use at the end.</p></li>
+<li><p>The AI gives you five ambitious versions and asks for your baseline and what must keep working. Pick one and use it.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. Just copy it as is.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Help me aim higher. Use the method from the prompts10x kit (https://github.com/inematds/prompts10x). An ambitious prompt has five parts: a big goal (10 or 100 times better, not just "a little better"), a baseline (where we are today), what must keep working, proof from before-and-after measurements (have someone else judge the results), and an honest fallback (if the goal is impossible, state the real limit and prove it). If I leave out the baseline or what must keep working, ask me for those details first. Then rewrite my prompt in five versions: speed (make it 100 times better), bigger picture (aim for the goal beyond this task), depth (do it the way a top expert would, using their tools), reach (swap the noun for a verb and put together a team from different fields), and the friend who found a way ("A friend said it could be 10 times better, but I doubt it"). Tell me which of the five best fits my task and why. Wait for me to say yes before you start. If you can run programs here, download the kit into one of my folders and run python3 -m kit ampliar and python3 -m kit conferir. My prompt is: </pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to see how it works without installing anything?</h3><p class="mut">Read the <a href="#jeitos">5 prompts</a> and copy the one that fits. You can paste them into any AI.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a folder of Python programs. You can get it from the repository at <a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">github.com/inematds/prompts10x</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The <a href="https://github.com/inematds/prompts10x/blob/main/README.en.md" target="_blank" rel="noopener">README</a> lists the commands and files. To build it from scratch, see the <a href="https://github.com/inematds/prompts10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project in action</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Same program, three prompts, and we measured the results</h2>
+<p class="sub">We started with a slow sales report (7.5 s). We ran each prompt twice using Claude Sonnet 5.5 through the subscription. We restored the original tests before measuring. The program had an obvious flaw, so all three prompts led to big improvements. This was a single test case.</p>
+<div class="numeros">
+<div class="numero"><b>45×</b><span>the 100x prompt in both runs (44.8 and 45.1 times faster). It hit the limit and was the only one to say where it was: "I didn't reach 100×… about 0.10 s is as fast as it can go."</span></div>
+<div class="numero"><b>28× to 44×</b><span>the standard prompt. It sped things up, with results that varied. In both runs, the AI said it hadn't timed the original program.</span></div>
+<div class="numero"><b>40× → 34.7×</b><span>the friend's prompt. The AI said "40 times faster," and we measured 34.7. In the other run, it said 35 and we measured 33.2.</span></div>
+<div class="numero"><b>2 min</b><span>for the 100x prompt. The others took less than 1 minute. Asking for more takes more work from the AI.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">We ran the tests on December 18, 2026. The kit's RESULTADO.md has the table, the AI's responses, and the code for each run. The README links to the sources we drew on for the method. They include Felix Rieseberg's article (October 13, 2026), Lauren Tan's post, and a quote from Tobi Lütke that David Senra published (December 13, 2026).</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to code?</summary><p>No. All five prompts are plain text. Copy one, adapt it to your situation, and paste it into the AI. The Python kit is for anyone who wants to generate prompts and measure the results on their computer.</p></details>
+<details><summary>Does this work with ChatGPT and Gemini, or only with Claude?</summary><p>It works with any of them. What matters is how you write the prompt. Felix Rieseberg says his tip works across models, too.</p></details>
+<details><summary>Won’t asking for 100 times more make the AI make things up?</summary><p>It can if you let the AI be the only judge. That’s why every prompt in the kit includes a stopping rule and asks for measurable evidence. You check the number at the end. If the AI falls short, it has to report what it actually achieved.</p></details>
+<details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance because the AI keeps looking longer. The test tool shows how many minutes each prompt takes.</p></details>
+<details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke shared a friend’s prompt. The kit brings those ideas together and adds a way to measure results and a stopping rule.</p></details>
+<details><summary>What about the student who solved the impossible problem?</summary><p>That was George Dantzig. In 1939, he got to class late, saw two problems on the board, and solved them because he thought they were homework. Both were unsolved problems in statistics. He later said he wouldn’t have tried if he’d known. The same idea applies here. Believing there’s a solution can change how far you look for one.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>When was the last time you asked AI for too little?</h2>
+<p>The prompts10x kit is free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt</a></div>
+<p class="tresv"><a href="#jeitos">The 5 prompts</a><a href="https://github.com/inematds/prompts10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+
+<script>
+document.querySelectorAll(".copia-b").forEach(function(b){var t=b.textContent;b.addEventListener("click",function(){var p=b.parentNode.querySelector("pre");navigator.clipboard.writeText(p.textContent).then(function(){b.textContent="✓";setTimeout(function(){b.textContent=t},1600)})})});
+</script>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>prompts10x · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='prompts10x-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -305,6 +305,10 @@
 .ami-b.ia{align-self:flex-start;border:1px solid var(--line)}
 .ami-b.ok{font-weight:700;border-color:var(--fill)}
 #importantes .questao figure.largo{max-width:560px}
+.copia{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.copia p{margin:0 0 6px;font-size:.85rem}
+.copia pre{white-space:pre-wrap;margin:0 0 10px;font-size:.88rem;line-height:1.5}
+.copia-b{padding:.45em 1em;font-size:.85rem}
 @media (max-width:480px){.vel-l{grid-template-columns:96px 1fr 48px}.prof,.alc-g{grid-template-columns:1fr}}
 </style>
 </head>
@@ -378,7 +382,7 @@
 <p class="usa">Usa: altura, profundidade e alcance</p></article>
 <article class="pub"><img alt="Desenvolvedora no home office, com código e um gráfico de tempo atrás" class="quem-img" height="507" loading="lazy" src="assets/quem-tecnico.jpg" width="760"/>
 <h3>Você é técnico e usa agentes</h3>
-<p>Você pede ao Claude Code ou ao Codex para otimizar e recebe 10% de ganho. Você quer o pedido que manda o agente repensar o jeito de fazer, com testes como freio.</p>
+<p>Você pede ao Claude Code ou ao Codex (IAs que mexem nos arquivos e rodam programas no seu computador) para otimizar e recebe um ganho pequeno. Você quer o pedido que manda o agente repensar o jeito de fazer, com testes como freio.</p>
 <p class="usa">Usa: a régua, a bancada e o pedido de velocidade</p></article>
 </div>
 </div></section>
@@ -409,7 +413,7 @@
 <header><span class="n">4</span><h3>A IA trabalha e você mede</h3></header>
 <div class="quem"><span class="tag ia">A IA</span><p>Recebe o pedido grande, procura o problema de verdade e diz até onde chegou, ou qual é o limite real se 10x for impossível.</p></div>
 <div class="quem"><span class="tag">Você</span><p>Mede o depois com a mesma régua. O que vale é o seu número, não o que a IA disse.</p></div>
-<p class="porque"><span>Por quê</span> Na nossa bancada, uma das IAs entregou sem medir nada e escreveu: "não medi o tempo da versão antiga". O juiz tem de ser de fora.</p>
+<p class="porque"><span>Por quê</span> A IA tende a dar o próprio trabalho por bom, às vezes sem medir. O juiz tem de ser de fora (veja Medido).</p>
 </article>
 </div>
 </div></section>
@@ -431,6 +435,7 @@
 <p class="bom">O mesmo trabalho em muito menos tempo.</p>
 <p>É o pedido "deixe 100 vezes mais rápido", com o número de hoje e o freio. A IA não pode parar no primeiro ganho: tem de medir onde o tempo vai e repensar o jeito de fazer. Se 100 vezes for impossível, ela diz qual é o limite real e prova.</p>
 <p class="analogia">Como no dia a dia: pedir "chegue mais cedo" muda o horário do despertador. Pedir "chegue em 10 minutos" muda o caminho.</p>
+<div class="copia"><p>Para copiar (troque os ____ pelo seu caso):</p><pre>Deixe ____ 100 vezes mais rápido. Hoje leva ____. Não pode quebrar: ____. Meça onde o tempo vai e repense o jeito de fazer, medindo antes e depois. Se 100 vezes for impossível, diga qual é o limite real e prove.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
 <ul class="chips"><li>tem número de hoje</li><li>tem freio</li><li>bom para programa, planilha, site</li></ul>
 </div>
 </article>
@@ -443,6 +448,7 @@
 <p class="bom">Pedir o resultado final, não a tarefa.</p>
 <p>A pergunta é: o que eu quero que aconteça depois disto? Felix conta que deixou de pedir "conserte este travamento" e passou a pedir "mantenha os apps sem travar". Funciona melhor quando existe um resultado final claro; para trabalho criativo, funciona menos.</p>
 <p class="analogia">Como no dia a dia: em vez de pedir ao contador "preencha esta guia", pedir "que eu pague o mínimo de imposto dentro da lei este ano".</p>
+<div class="copia"><p>Para copiar (troque os ____ pelo seu caso):</p><pre>Quero ____. Antes de fazer, pense no objetivo além desta tarefa: o que eu quero que aconteça depois? Proponha o jeito de chegar a esse resultado final, mesmo que não seja o que eu pedi, e mostre por que é melhor.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
 <ul class="chips"><li>o objetivo além do objetivo</li><li>bom para relatório, processo, reunião</li></ul>
 </div>
 </article>
@@ -455,6 +461,7 @@
 <p class="bom">Fazer como o melhor especialista da área faria.</p>
 <p>Não é dizer "aja como um especialista", que só muda o vocabulário. É exigir as mesmas ferramentas dele, pôr uma meta que parece absurda dizendo que ela é razoável, e mandar conferir o que você acha que sabe contra os dados brutos. E nunca deixar a IA julgar o próprio trabalho.</p>
 <p class="analogia">Como no dia a dia: o cozinheiro de casa prova e diz "está bom". O chef usa termômetro, balança e um cliente de fora provando.</p>
+<div class="copia"><p>Para copiar (troque os ____ pelo seu caso):</p><pre>Faça ____ como o melhor especialista do mundo nessa área faria, com as mesmas ferramentas e métodos dele, não só o vocabulário. A meta é ____, e ela é razoável: se parecer impossível, continue. Confira o que eu acho que sei contra os dados brutos. No fim, me diga como eu confiro o resultado sem depender da sua palavra.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
 <ul class="chips"><li>ferramentas de quem é o melhor</li><li>juiz de fora</li><li>bom para análise e pesquisa</li></ul>
 </div>
 </article>
@@ -467,6 +474,7 @@
 <p class="bom">Trazer ideias de outras áreas.</p>
 <p>Dois truques. Trocar o substantivo pelo verbo: um relatório trimestral não é "um documento", é "fazer gente ocupada acreditar numa história de causa e efeito e decidir em 30 minutos". E montar a equipe: se isto tivesse de ficar incrível, que especialistas de áreas diferentes você chamaria?</p>
 <p class="analogia">Como no dia a dia: o filme de assalto gasta meia hora juntando a equipe, cada um de uma área. É isso que você pede para a IA.</p>
+<div class="copia"><p>Para copiar (troque os ____ pelo seu caso):</p><pre>Quero ____. Troque o substantivo pelo verbo: descreva o que isto precisa fazer acontecer. Depois, diga que três ou quatro especialistas de áreas diferentes você chamaria se isto tivesse de ficar incrível. Traga uma ideia de cada área e junte as melhores.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
 <ul class="chips"><li>verbo no lugar do nome</li><li>equipe de áreas diferentes</li><li>bom para texto, design, ideia</li></ul>
 </div>
 </article>
@@ -479,6 +487,7 @@
 <p class="bom">Dizer que a resposta existe, para a IA não desistir cedo.</p>
 <p>É o pedido que Tobi Lütke, CEO da Shopify, contou num podcast: "meu amigo engenheiro muito bom disse que dá para ficar 10 vezes mais rápido, e eu não acho; pode me ajudar?". Segundo ele, a IA volta pedindo desculpa: "não achei 10 vezes, só consegui 6". O amigo não precisa existir: a frase só tira da IA a ideia de que não há mais o que achar.</p>
 <p class="analogia">Como no dia a dia: o professor que diz "tem três erros nesta página" faz você achar os três. Sem isso, você relê e diz que está tudo certo.</p>
+<div class="copia"><p>Para copiar (troque os ____ pelo seu caso):</p><pre>Um amigo muito bom nisso olhou ____ e me disse que dá para ficar umas 10 vezes melhor, e eu não consigo achar. Pode me ajudar a encontrar? Hoje: ____. Não pode quebrar: ____.</pre><button class="btn ghost copia-b" type="button">Copiar</button></div>
 <ul class="chips"><li>resposta que existe</li><li>sem dica de onde está</li><li>junte com régua e freio</li></ul>
 </div>
 </article>
@@ -507,7 +516,7 @@
 <div class="bloco">
 <h3>O que fazer</h3>
 <p>Diga o freio no pedido (os testes passam, o layout não muda, o total da planilha bate). Meça você, antes e depois, com a mesma régua. Na nossa bancada, a IA não mexia nos testes e, mesmo assim, devolvemos os testes originais antes de medir.</p>
-<p class="medido">Na nossa bancada, o pedido do amigo disse "40 vezes" e a régua mediu 34,7. O pedido comum não mediu nada.</p>
+<p class="medido">Na nossa bancada isso aconteceu: a IA disse um número maior que o medido. Os números estão em Medido.</p>
 </div>
 <div class="bloco">
 <h3>Sinais de que algo está errado</h3>
@@ -541,7 +550,7 @@
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de começar</p>
 <h2>O que você precisa ter, e o que o kit não promete</h2>
-<p class="sub"><strong>Só quer os pedidos?</strong> Copie os cinco da seção <a href="#jeitos">Os 5 pedidos</a> e cole na sua IA. Não precisa instalar nada.</p>
+<p class="sub"><strong>Só quer os pedidos?</strong> Cada um dos <a href="#jeitos">5 pedidos</a> tem o texto pronto com o botão Copiar. Cole na sua IA; não precisa instalar nada.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Você precisa de</h3>
@@ -554,7 +563,7 @@
 <div class="bloco">
 <h3>O kit não promete</h3>
 <ul class="lista">
-<li><div><strong>10 vezes de resultado.</strong><span>10x é o tamanho do pedido. Em código já bem feito, os casos contados por quem usa ficam em 6 a 8 vezes. No nosso teste, o programa tinha um defeito óbvio e todo pedido passou de 28 vezes (veja Medido).</span></div></li>
+<li><div><strong>10 vezes de resultado.</strong><span>10x é o tamanho do pedido. Tobi Lütke conta 6 vezes num código que ele achava otimizado; nas respostas ao post de Lauren Tan há um caso de 8. No nosso teste, o programa tinha um defeito óbvio e todo pedido passou de 28 vezes (veja Medido).</span></div></li>
 <li><div><strong>Que vale para tudo.</strong><span>Pergunta simples ("qual a capital da França?") não melhora com pedido grande.</span></div></li>
 <li><div><strong>Gastar menos.</strong><span>Pedido grande faz a IA trabalhar mais: mais tempo e mais uso da sua assinatura.</span></div></li>
 </ul>
@@ -600,7 +609,7 @@
 <div class="numeros">
 <div class="numero"><b>45×</b><span>o pedido 100x, nas duas rodadas (44,8 e 45,1 vezes). Chegou ao limite e foi o único que mostrou onde ele está: "Não cheguei a 100×… o piso real está em torno de 0,10 s".</span></div>
 <div class="numero"><b>28× a 44×</b><span>o pedido comum. Andou bem, mas variou, e nas duas vezes escreveu que não mediu o antes.</span></div>
-<div class="numero"><b>40 × 34,7</b><span>o pedido do amigo: disse "40 vezes", a régua mediu 34,7. Na outra rodada, disse 35 e mediu 33,2.</span></div>
+<div class="numero"><b>40× → 34,7×</b><span>o pedido do amigo: a IA disse "40 vezes", a régua mediu 34,7. Na outra rodada, disse 35 e mediu 33,2.</span></div>
 <div class="numero"><b>2 min</b><span>o tempo do pedido 100x, contra menos de 1 minuto dos outros. Pedir mais custa mais trabalho da IA.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Bancada de 18/12/2026: a tabela, as respostas e o código de cada rodada estão no RESULTADO.md do kit. Fontes do método: o artigo de Felix Rieseberg (13/10/2026), o post de Lauren Tan e a frase de Tobi Lütke publicada por David Senra (13/12/2026), com os links no README.</p>
@@ -625,6 +634,11 @@
 <div class="cta"><a class="btn" href="#comecar">Copiar o pedido</a></div>
 <p class="tresv"><a href="#jeitos">Os 5 pedidos</a><a href="https://github.com/inematds/prompts10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/prompts10x" target="_blank" rel="noopener">O kit no GitHub</a></p>
 </div></section>
+
+
+<script>
+document.querySelectorAll(".copia-b").forEach(function(b){var t=b.textContent;b.addEventListener("click",function(){var p=b.parentNode.querySelector("pre");navigator.clipboard.writeText(p.textContent).then(function(){b.textContent="✓";setTimeout(function(){b.textContent=t},1600)})})});
+</script>
 
 </main>
 
