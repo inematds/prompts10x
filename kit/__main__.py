@@ -7,6 +7,7 @@
   python3 -m kit comparar
   python3 -m kit bancada rodar [--modelo claude-sonnet-5-5] [--rodadas 2]
   python3 -m kit bancada relatorio
+  python3 -m kit bancada remedir [--vezes 10]   (re-mede o código guardado, intercalado)
 """
 import argparse
 import json
@@ -56,6 +57,8 @@ def main(argv=None):
     br.add_argument("--comando", default=banc.COMANDO, help="comando do agente; {modelo} é trocado")
     br.add_argument("--timeout", type=int, default=1800)
     bs.add_parser("relatorio")
+    bm = bs.add_parser("remedir", help="re-mede o código guardado contra o original, intercalado")
+    bm.add_argument("--vezes", type=int, default=banc.VEZES)
 
     o = p.parse_args(argv)
     if o.cmd == "ampliar":
@@ -92,6 +95,9 @@ def main(argv=None):
     elif o.cmd == "bancada":
         if o.acao == "rodar":
             banc.rodar(o.modelo, o.rodadas, o.so, o.comando, o.timeout)
+        elif o.acao == "remedir":
+            banc.remedir(o.vezes)
+            return 0
         print(banc.relatorio_md(banc.ler_resultados()))
     return 0
 

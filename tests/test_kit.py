@@ -89,6 +89,19 @@ class Bancada(unittest.TestCase):
         self.assertIsNone(bancada.ganho_dito("ficou melhor"))
         self.assertEqual(bancada.ganho_dito("Não cheguei a 100×. Cheguei a cerca de 50× (7,7 s)", "deixe 100 vezes"), 50)
 
+    def test_intercalado_faixa(self):
+        r = medir.resumo_intercalado([6.0, 5.0, 7.0], [0.2, 0.1, 0.25])
+        self.assertEqual(r["ganho"], 30.0)
+        self.assertEqual(r["ganho_min"], 20.0)   # antes mín. / depois máx.
+        self.assertEqual(r["ganho_max"], 70.0)   # antes máx. / depois mín.
+        self.assertEqual(r["depois"]["min_s"], 0.1)
+
+    def test_relatorio_md_com_faixa(self):
+        md = bancada.relatorio_md([{"pedido": "1-comum", "rodada": 1, "antes_s": 6, "depois_s": 0.2, "ganho_medido": 30,
+                                    "ganho_min": 20, "ganho_max": 70, "ganho_dito": None, "testes_ok": True,
+                                    "mexeu_no_teste": False, "minutos_do_agente": 1}])
+        self.assertIn("30× (20–70)", md)
+
     def test_relatorio_md(self):
         linhas = [{"pedido": "1-comum", "rodada": 1, "antes_s": 7.7, "depois_s": 0.5, "ganho_medido": 15.4,
                    "ganho_dito": 15, "testes_ok": True, "mexeu_no_teste": False, "minutos_do_agente": 2.0},

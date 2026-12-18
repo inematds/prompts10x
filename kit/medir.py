@@ -20,6 +20,32 @@ def cronometrar(cmd, vezes=3, cwd=None, timeout=900):
     return statistics.median(tempos), tempos, ok
 
 
+def intercalado(cmd, cwd_antes, cwd_depois, vezes=10, timeout=900):
+    """Mede o "antes" e o "depois" alternados (A, D, A, D…), para o ruído da máquina cair nos dois.
+    Devolve {"antes": {...}, "depois": {...}, "ganho": mediana, "ganho_min", "ganho_max", "ok"}.
+    A faixa do ganho vai do pior caso (antes mín. / depois máx.) ao melhor (antes máx. / depois mín.)."""
+    ta, td, ok = [], [], True
+    for _ in range(vezes):
+        for pasta, lista in ((cwd_antes, ta), (cwd_depois, td)):
+            t0 = time.perf_counter()
+            r = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=pasta, timeout=timeout,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            lista.append(time.perf_counter() - t0)
+            ok = ok and r.returncode == 0
+    return resumo_intercalado(ta, td, ok)
+
+
+def resumo_intercalado(ta, td, ok=True):
+    def st(t):
+        return {"mediana_s": round(statistics.median(t), 4), "min_s": round(min(t), 4),
+                "max_s": round(max(t), 4), "tempos_s": [round(x, 4) for x in t]}
+    a, d = st(ta), st(td)
+    return {"antes": a, "depois": d, "ok": ok,
+            "ganho": round(a["mediana_s"] / d["mediana_s"], 1),
+            "ganho_min": round(a["min_s"] / d["max_s"], 1),
+            "ganho_max": round(a["max_s"] / d["min_s"], 1)}
+
+
 def _ler(base):
     p = os.path.join(base, ARQ)
     if not os.path.exists(p):

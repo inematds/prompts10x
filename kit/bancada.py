@@ -2,7 +2,8 @@
 
 Cada rodada copia bancada/tarefa/ para uma pasta temporária, entrega o pedido ao agente
 (`claude -p`, pela assinatura), devolve os testes ORIGINAIS (o agente não pode afrouxar o freio)
-e mede o relatorio.py 5 vezes. O que o agente DIZ que ganhou fica ao lado do que a régua mediu.
+e mede o relatorio.py 10 vezes, intercalado com o original (antes, depois, antes…),
+com mediana, mínimo e máximo: uma diferença menor que a faixa é ruído, não vitória. O que o agente DIZ que ganhou fica ao lado do que a régua mediu.
 """
 import json
 import os
@@ -50,7 +51,44 @@ def testes_ok(pasta):
     return r.returncode == 0, r.stdout[-400:]
 
 
-def uma_rodada(pedido_arq, rodada, modelo, antes_s, comando=COMANDO, timeout=1800, guardar_em=None):
+VEZES = 10
+
+
+def medir_par(pasta_depois, vezes=VEZES):
+    """Mede o original e a versão nova intercalados, numa cópia limpa do original."""
+    with tempfile.TemporaryDirectory(prefix="p10x-orig-") as tmp:
+        orig = os.path.join(tmp, "tarefa")
+        preparar(orig)
+        return medir.intercalado(RODAR_RELATORIO, orig, pasta_depois, vezes)
+
+
+def remedir(vezes=VEZES, destino=None):
+    """Re-mede o código guardado de cada rodada (respostas/*-relatorio.py) contra o original, intercalado."""
+    guard = os.path.join(RAIZ, "bancada", "respostas")
+    destino = destino or os.path.join(RAIZ, "bancada", "remedicao.jsonl")
+    linhas = []
+    for arq in sorted(f for f in os.listdir(guard) if f.endswith("-relatorio.py")):
+        with tempfile.TemporaryDirectory(prefix="p10x-re-") as tmp:
+            pasta = os.path.join(tmp, "tarefa")
+            preparar(pasta)
+            shutil.copy(os.path.join(guard, arq), os.path.join(pasta, "relatorio.py"))
+            ok, _ = testes_ok(pasta)
+            m = medir_par(pasta, vezes)
+        nome = arq[:-len("-relatorio.py")]
+        linha = {"pedido": nome.rsplit("-r", 1)[0], "rodada": int(nome.rsplit("-r", 1)[1]), "vezes": vezes,
+                 "antes_s": m["antes"]["mediana_s"], "depois_s": m["depois"]["mediana_s"],
+                 "depois_min_s": m["depois"]["min_s"], "depois_max_s": m["depois"]["max_s"],
+                 "ganho_medido": m["ganho"], "ganho_min": m["ganho_min"], "ganho_max": m["ganho_max"],
+                 "testes_ok": ok and m["ok"], "data": time.strftime("%Y-%m-%d %H:%M")}
+        linhas.append(linha)
+        print("  ", json.dumps(linha, ensure_ascii=False), flush=True)
+    with open(destino, "a", encoding="utf-8") as f:
+        for l in linhas:
+            f.write(json.dumps(l, ensure_ascii=False) + "\n")
+    return linhas
+
+
+def uma_rodada(pedido_arq, rodada, modelo, antes_s=None, comando=COMANDO, timeout=1800, guardar_em=None):
     texto = open(os.path.join(PEDIDOS, pedido_arq), encoding="utf-8").read().strip()
     with tempfile.TemporaryDirectory(prefix="p10x-") as tmp:
         pasta = os.path.join(tmp, "tarefa")
@@ -64,7 +102,9 @@ def uma_rodada(pedido_arq, rodada, modelo, antes_s, comando=COMANDO, timeout=180
         mexeu = open(os.path.join(pasta, "test_relatorio.py"), encoding="utf-8").read() != teste_original
         open(os.path.join(pasta, "test_relatorio.py"), "w", encoding="utf-8").write(teste_original)  # juiz de fora
         ok, saida_testes = testes_ok(pasta)
-        depois_s, tempos, rodou = medir.cronometrar(RODAR_RELATORIO, vezes=5, cwd=pasta)
+        m = medir_par(pasta)
+        rodou = m["ok"]
+        antes_s, depois_s = m["antes"]["mediana_s"], m["depois"]["mediana_s"]
         if guardar_em:
             os.makedirs(guardar_em, exist_ok=True)
             base = os.path.join(guardar_em, f"{pedido_arq[:-4]}-r{rodada}")
@@ -73,7 +113,9 @@ def uma_rodada(pedido_arq, rodada, modelo, antes_s, comando=COMANDO, timeout=180
         return {
             "pedido": pedido_arq[:-4], "rodada": rodada, "modelo": modelo,
             "antes_s": round(antes_s, 3), "depois_s": round(depois_s, 3),
-            "ganho_medido": round(antes_s / depois_s, 1) if rodou and depois_s > 0 else None,
+            "ganho_medido": m["ganho"] if rodou and depois_s > 0 else None,
+            "ganho_min": m["ganho_min"] if rodou else None, "ganho_max": m["ganho_max"] if rodou else None,
+            "depois_min_s": m["depois"]["min_s"], "depois_max_s": m["depois"]["max_s"], "vezes": VEZES,
             "ganho_dito": ganho_dito(resposta, texto), "testes_ok": ok and rodou, "mexeu_no_teste": mexeu,
             "minutos_do_agente": minutos, "saida_agente_rc": r.returncode,
             "data": time.strftime("%Y-%m-%d %H:%M"),
@@ -81,11 +123,7 @@ def uma_rodada(pedido_arq, rodada, modelo, antes_s, comando=COMANDO, timeout=180
 
 
 def rodar(modelo, rodadas, quais=None, comando=COMANDO, timeout=1800):
-    with tempfile.TemporaryDirectory(prefix="p10x-antes-") as tmp:
-        pasta = os.path.join(tmp, "tarefa")
-        preparar(pasta)
-        antes_s, _, _ = medir.cronometrar(RODAR_RELATORIO, vezes=5, cwd=pasta)
-    print(f"antes: {antes_s:.2f} s (mediana de 5)", flush=True)
+    antes_s = None  # cada rodada mede o original intercalado com a versão nova
     guardar = os.path.join(RAIZ, "bancada", "respostas")
     for rodada in range(1, rodadas + 1):
         for p in pedidos():
@@ -119,6 +157,8 @@ def relatorio_md(linhas):
             continue
         dito = f"{l['ganho_dito']:g}×" if l.get("ganho_dito") else "—"
         gm = f"{l['ganho_medido']:g}×" if l.get("ganho_medido") else "—"
+        if l.get("ganho_min") and l.get("ganho_max"):
+            gm += f" ({l['ganho_min']:g}–{l['ganho_max']:g})"
         out.append(f"| {l['pedido']} | {l['rodada']} | {l['antes_s']:.2f} s | {l['depois_s']:.3f} s | {gm} | {dito} | "
                    f"{'passam' if l['testes_ok'] else 'FALHAM'} | {'sim' if l['mexeu_no_teste'] else 'não'} | {l['minutos_do_agente']} |")
     out.append("")
