@@ -1,0 +1,24 @@
+Não cheguei a 100×. Cheguei a cerca de 50× (7,7 s → 0,13–0,15 s), e o piso real do programa está em torno de 0,10 s. O teste passa (`python3 -m unittest test_relatorio`, 4 testes OK) e a saída é idêntica byte a byte (`cmp` contra a versão original). Não toquei nos testes.
+
+**O que mudou em `relatorio.py`**
+- **Complexidade:** o original era O(clientes × linhas) nos filtros por cliente. Também usava `in` em listas, `count()` dentro do `sort` e ordenação bolha sobre 2.500 clientes. Agora é uma passada só, com dicionários e `sort` com chave `(-total, nome)`.
+- **Leitura em bloco:** em vez de montar um dicionário por linha, o texto é cortado em colunas por fatias (`f[0::5]` etc.). Isso vale quando o CSV tem as 5 colunas na ordem padrão e sem linhas vazias. Fora disso há um caminho geral.
+- **Mesmo resultado:** a soma continua arredondando a cada passo (`round(total + q*p, 2)`). Por isso não dava para trocar por cálculo em centavos ou `sum` sem arriscar mudar a saída. O empate do favorito sai pelo nome.
+- **Casos de borda:** comparei com o original em cabeçalho só, sem `\n` final, linhas em branco, colunas fora de ordem, `\r\n` e preço 0.0, e a saída foi igual.
+
+**Por que o piso fica perto de 0,10 s**
+- **Perfil** (tempo em ms, por etapa):
+
+  | Etapa | Tempo |
+  |---|---|
+  | `python3` vazio (só o interpretador) | ~30 |
+  | ler e cortar o CSV de 3,5 MB | ~10–15 |
+  | laço da soma (80 mil `round`, um por linha) | ~38 |
+  | favorito e dias distintos | ~45 |
+
+  Pelo teto de 100× o limite seria ~77 ms. Só o interpretador e o laço da soma já somam cerca de 70 ms.
+- **Soma sequencial:** o arredondamento a cada soma depende da ordem das linhas de cada cliente. Por isso não dá para vetorizar nem paralelizar sem arriscar mudar a saída.
+- **Deduplicação não ajuda:** são ~70 mil pares (cliente, produto) distintos e ~76 mil pares (cliente, data) distintos em 80 mil linhas. Tentei `Counter` sobre chaves concatenadas e agrupar por cliente antes. As duas saíram iguais (0,15 s) ou pior (0,16–0,18 s) que a versão atual.
+- **Medições:** 0,13 s (mín.) e 0,15 s (mediana) em 25 execuções do processo inteiro. A máquina tem ruído de ±20 ms.
+
+Passar disso exigiria mudar a regra de arredondamento ou usar extensão em C/NumPy. Isso arriscaria a saída idêntica, ou dependeria de uma lib que o programa hoje não usa.

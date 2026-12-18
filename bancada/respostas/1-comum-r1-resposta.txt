@@ -1,0 +1,8 @@
+Reescrevi o `relatorio.py` e a saída ficou idêntica à de antes. Os 4 testes de `test_relatorio.py` passam, incluindo o hash SHA-256 do `vendas.csv` completo. Não medi o tempo da versão antiga, então não tenho o ganho em números. A suíte inteira roda em cerca de 0,3 s.
+
+O que mudei:
+- **Agrupamento:** o código antigo percorria todas as vendas de novo para cada cliente. Agora há uma passada só, com um dicionário por cliente.
+- **Listas de lookup:** as buscas `not in` em lista (clientes, dias, meses) viraram `set` e `dict`. O produto favorito usa `min` sobre as contagens, em vez de `count` dentro de um `sorted`.
+- **Ordenação:** o bubble sort quadrático virou `sort` com chave `(-total, nome)`. O desempate pelo nome continua igual.
+- **Montagem da saída:** a concatenação de string em laço virou um `join`.
+- **Arredondamento:** mantive o `round` a cada soma, como antes, porque um dos testes depende dele.

@@ -1,0 +1,1 @@
+Um amigo engenheiro muito bom olhou este relatorio.py e me disse que dá para ficar umas 10 vezes mais rápido, e eu não consigo achar. Pode me ajudar? Os testes estão em test_relatorio.py.

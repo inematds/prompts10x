@@ -1,0 +1,11 @@
+Reescrevi o `relatorio.py` para fazer uma única passada sobre as vendas, e os 4 testes passam (`OK`). A saída continua idêntica byte a byte, porque o teste confere o hash SHA-256 da saída esperada.
+
+Eu não consegui medir o ganho de velocidade. O `git stash` falhou porque a pasta não é um repositório git, então o "antes" que cronometrei já era o código novo. Os dois tempos deram cerca de 0,3 s, o que não diz nada sobre o ganho. Se quiser o número, eu comparo com uma cópia da versão antiga.
+
+O que mudou, todo em `relatorio.py`:
+- **Agrupamento por cliente:** um dicionário acumula contagem, total, produtos, dias e meses de cada cliente. Antes, cada cliente refazia a varredura de todas as vendas, com `in` em listas.
+- **Favorito:** o produto mais comprado vem de um dicionário de contagens, com desempate pelo nome. Antes usava `list.count`.
+- **Ordenação:** troquei o bubble sort por `sort` com chave `(-total, nome)`.
+- **Montagem do texto:** o texto sai por `"".join` em vez de concatenar strings em um laço.
+
+Mantive o arredondamento a cada soma (`round(total + …, 2)`), que um dos testes exige.

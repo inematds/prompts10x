@@ -1,0 +1,23 @@
+Não cheguei a 100×. Cheguei a cerca de **45×**: o `relatorio.py` caiu de ~6,7 s para ~0,15 s no `vendas.csv`. A medição de hoje deu 6,7 s, não os 7,7 s que você citou. A saída é idêntica byte a byte (`cmp` contra a original) e `python3 -m unittest test_relatorio` passa nos 4 testes. Não mexi nos testes.
+
+**Onde o tempo ia.** Eram buscas em listas dentro de laços (`not in` e `[v for v in vendas if ...]` por cliente), o que dá O(clientes × linhas). Havia também um bubble sort de 2.500 clientes e um dict criado por linha.
+
+**O que mudou:**
+- **Agregação em uma passada.** Isso levou a 6,7 s para ~0,2 s, uns 33×.
+- **Caminho rápido (`rapido()`).** Lê o arquivo inteiro, fatia as colunas e conta em funções de C (`Counter`, `set`, `map`). Os clientes viram inteiros e o total vira centavos inteiros.
+- **Sem mudar o resultado.** Isso só vale quando os preços têm exatamente 2 casas decimais. O arredondamento de centavos a cada soma dá o mesmo resultado, e a regra de arredondamento nos testes também passa. Se o CSV fugir do formato (linha em branco, `\r`, preço sem 2 casas, colunas fora de ordem), cai no caminho geral, que continua correto.
+
+**Por que 100× não é viável aqui.** Seriam ≤ ~67 ms por execução. Medi os pisos em Python puro, nesta máquina:
+
+| Parte | Tempo |
+|---|---|
+| Iniciar o interpretador | ~15 ms |
+| Ler e dividir 80 mil linhas | ~11 ms |
+| Converter e somar quantidade × preço | ~30 ms |
+| Contar dias distintos | ~15–18 ms |
+| Contar pares cliente×produto | ~14 ms |
+| Contar meses distintos | ~15–20 ms |
+
+Isso soma ~110 ms só nas partes mínimas, o que dá no máximo uns 60× no melhor caso. Para passar disso seria preciso numpy ou código compilado. O numpy leva ~100 ms só para importar, então não ajuda aqui. As medições ainda variam um pouco de uma rodada para outra, mas a ordem de grandeza é essa.
+
+Não fiz commit.

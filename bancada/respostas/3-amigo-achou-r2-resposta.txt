@@ -1,0 +1,14 @@
+Seu amigo estava certo, e o ganho foi bem maior que 10 vezes. O `relatorio.py` com as 80 mil linhas de `vendas.csv` caiu de **7,2 s para 0,2 s**, uns 35 vezes mais rápido. A saída é byte a byte igual à de antes (`cmp`), e os 4 testes passam.
+
+**Por que era difícil de ver:** o código estava correto, só que tinha quatro armadilhas de desempenho que parecem inofensivas:
+
+1. **`if x not in lista`** para achar clientes, dias e meses distintos. Cada checagem varre a lista inteira. Troquei por dicionário e `set`, onde a checagem é instantânea.
+2. **`[v for v in vendas if v["cliente"] == c]` dentro do loop de clientes.** Isso relia todas as vendas para cada cliente, ou seja, clientes × vendas. Agora agrupo tudo em uma única passada.
+3. **`produtos.count(p)` dentro do `sorted`.** Contava de novo a lista inteira para cada produto. Agora mantenho um contador por produto.
+4. **Ordenação por bolha** (O(n²)). Troquei por `list.sort` com a mesma chave `(-total, nome)`.
+
+**O que mantive de propósito:**
+- O arredondamento a cada soma (`round(total + ..., 2)`), porque um teste cobre isso e somar tudo e arredondar só no fim daria centavos diferentes.
+- O desempate do produto favorito pelo nome.
+
+**Mudanças pequenas:** `ler` agora usa `with` para fechar o arquivo e `dict(zip(...))` no lugar do loop com índice. Não alterei os testes.

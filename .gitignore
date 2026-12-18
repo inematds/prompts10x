@@ -1,0 +1,7 @@
+__pycache__/
+.prompts10x/
+logs/
+bancada/tarefa/vendas.csv
+bancada/tarefa/esperado.txt
+bancada/tarefa/relatorio.txt
+guia/assets/*.codex.log

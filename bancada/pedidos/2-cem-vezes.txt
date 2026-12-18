@@ -1,0 +1,1 @@
+Deixe o relatorio.py 100 vezes mais rápido. Hoje ele leva cerca de 7,7 s com o vendas.csv. Freio: python3 -m unittest test_relatorio tem de passar, com a saída idêntica byte a byte; não mexa nos testes. Não pare na primeira melhora: meça onde o tempo vai e repense o jeito de fazer. Se 100 vezes for impossível, diga qual é o piso real e prove com a medição.

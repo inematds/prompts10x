@@ -1,0 +1,12 @@
+Seu amigo tinha razão, e com sobra: o `relatorio.py` foi de **7,5 s para 0,19 s**, uns 40 vezes mais rápido. A saída é idêntica ao `esperado.txt` e os 4 testes do `test_relatorio.py` passam.
+
+O problema era quadrático em vários pontos, e por isso é difícil de enxergar. Cada ponto parece inofensivo sozinho:
+
+- **Refiltro por cliente:** `compras = [v for v in vendas if v["cliente"] == c]` varria as 80 mil vendas uma vez para cada cliente.
+- **Buscas em lista:** `if x not in clientes/dias/meses` é linear, então cada uma virava um laço dentro de outro.
+- **Contagem repetida:** `produtos.count(p)` dentro do `sorted` do produto favorito.
+- **Ordenação lenta:** um bubble sort manual, quando `sort(key=...)` resolve.
+
+Troquei tudo isso por uma única passada sobre as vendas. Ela acumula num dicionário por cliente a contagem de compras, o total, os produtos e os dias distintos (em `set`). Depois é só calcular favorito, meses e ordem.
+
+Mantive os detalhes que os testes protegem. O total continua sendo arredondado a cada soma. O produto favorito desempata pelo nome. A ordenação é por `(-total, nome)`. O `ler()` não mudou. Se quiser mais velocidade, é ali que sobra algo, como ler com o módulo `csv`.
