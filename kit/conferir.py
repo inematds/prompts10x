@@ -23,7 +23,10 @@ INGREDIENTES = [
         r"\btestes?\b[^.\n]{0,40}\b(?:passa|passam|passar|verde)", r"\btests?\b[^.\n]{0,40}\b(?:pass|green)",
         r"\bpruebas?\b[^.\n]{0,40}\b(?:pasa|pasan|pasar)", r"sem quebrar|without breaking|sin romper",
         r"id[eê]ntic[ao]|identical|byte a byte|byte for byte|byte por byte",
-        r"n[aã]o (?:mexa|toque|apague|mude)|don'?t (?:touch|change|delete)|no (?:toques|cambies|borres)"]),
+        r"n[aã]o (?:mexa|toque|apague|mude)|don'?t (?:touch|change|delete)|no (?:toques|cambies|borres)",
+        # o rótulo que o próprio kit e o guia ensinam ("Freio: …", "Não pode quebrar: …")
+        r"\bfreio\s*:|n[aã]o pode quebrar|\bguardrail\s*:|\bbrake\s*:|keep [^.\n]{0,40}\bworking|must not break",
+        r"\bfreno\s*:|no (?:se )?puede romper|debe seguir funcionando"]),
     ("juiz", "juiz de fora (prova medida)", [
         r"\bme[cç]a\b|\bmedi[cç][aã]o\b|\bmedir\b|\bcronometr", r"\bmeasure|\bbenchmark|\bprofil",
         r"\bmide\b|\bmedici[oó]n\b|\bmedir\b", r"\bprov[ea]\b|\bprove\b|\bproof\b|\bprueba\b|\bdemuestr",

@@ -89,6 +89,15 @@ class Bancada(unittest.TestCase):
         self.assertIsNone(bancada.ganho_dito("ficou melhor"))
         self.assertEqual(bancada.ganho_dito("Não cheguei a 100×. Cheguei a cerca de 50× (7,7 s)", "deixe 100 vezes"), 50)
 
+    def test_freio_que_o_kit_ensina(self):
+        for t in ["Deixe X 100 vezes mais rápido. Hoje leva 7 s. Não pode quebrar: o layout. Meça antes e depois.",
+                  "Make X 100 times faster. It currently takes 7 s. Keep this working: the layout. Measure before and after.",
+                  "Haz que X sea 100 veces más rápido. Hoy tarda 7 s. Esto debe seguir funcionando: el diseño. Mide antes y después."]:
+            self.assertTrue(conferir.conferir(t)["tem"]["freio"], t)
+        for lingua in ("pt", "en", "es"):
+            for r in ampliar.ampliar("x", freio="o layout", lingua=lingua):
+                self.assertTrue(conferir.conferir(r["pedido"])["tem"]["freio"], (lingua, r["nome"]))
+
     def test_intercalado_faixa(self):
         r = medir.resumo_intercalado([6.0, 5.0, 7.0], [0.2, 0.1, 0.25])
         self.assertEqual(r["ganho"], 30.0)
