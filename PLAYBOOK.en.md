@@ -29,24 +29,24 @@ bancada: mesmo programa lento × 3 pedidos × N rodadas → testes originais dev
 ```
 prompts10x/
 ├── kit/
-│   ├── __init__.py        # descrição do pacote
-│   ├── __main__.py        # a linha de comando (python3 -m kit …)
-│   ├── ampliar.py         # moldes dos 5 pedidos em PT, EN e ES
-│   ├── conferir.py        # nota 0–5 + extras, vocabulário PT/EN/ES
-│   ├── medir.py           # régua: mediana de N execuções, guardada em .prompts10x/medidas.json
-│   └── bancada.py         # o teste real com o agente
+│   ├── __init__.py        # package description
+│   ├── __main__.py        # the command line (python3 -m kit …)
+│   ├── ampliar.py         # templates for the 5 prompts in PT, EN and ES
+│   ├── conferir.py        # 0–5 score + extras, PT/EN/ES vocabulary
+│   ├── medir.py           # yardstick: median of N runs, saved to .prompts10x/medidas.json
+│   └── bancada.py         # the real test with the agent
 ├── bancada/
 │   ├── tarefa/
-│   │   ├── relatorio.py       # o programa lento (o "antes")
-│   │   ├── gerar_dados.py     # vendas.csv com semente fixa (80 mil linhas)
-│   │   └── test_relatorio.py  # o freio: saída idêntica byte a byte
+│   │   ├── relatorio.py       # the slow program (the "before")
+│   │   ├── gerar_dados.py     # vendas.csv with a fixed seed (80,000 rows)
+│   │   └── test_relatorio.py  # the guardrail: byte-for-byte identical output
 │   ├── pedidos/           # 1-comum.txt, 2-cem-vezes.txt, 3-amigo-achou.txt
-│   ├── respostas/         # gerada: resposta + relatorio.py de cada rodada
-│   ├── resultados.jsonl   # gerada: uma linha por rodada
-│   └── RESULTADO.md       # a tabela e a leitura
+│   ├── respostas/         # generated: response + relatorio.py from each run
+│   ├── resultados.jsonl   # generated: one line per run
+│   └── RESULTADO.md       # the table and the reading
 ├── tests/test_kit.py      # 18 testes
-├── README.md (+ .en, .es) # uso e "O processo, do início ao fim"
-└── guia/                  # a página (fora deste playbook)
+├── README.md (+ .en, .es) # usage and "The process, start to finish"
+└── guia/                  # the page (outside this playbook)
 ```
 
 ## 4. Steps

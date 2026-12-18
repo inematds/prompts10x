@@ -1,4 +1,4 @@
-# prompts10x — ask AI for 10 times more, with a yardstick and a brake
+# prompts10x — ask AI for 10 times more, with a yardstick and a guardrail
 
 [![prompts10x](guia/assets/banner-en.jpg)](https://inematds.github.io/prompts10x/guia/en/)
 
@@ -17,14 +17,14 @@ To build it from scratch, see [PLAYBOOK.en.md](PLAYBOOK.en.md).
 ## Prompt to paste into your AI
 
 ```text
-Help me ask for more. Use the method from the prompts10x kit (https://github.com/inematds/prompts10x). An ambitious prompt has five parts: a big goal (10 or 100 times, not "a little"), today's number (the yardstick), what must not break (the brake), evidence from before-and-after measurements (an independent judge, not you), and an honest fallback (if it's impossible, state the real limit and prove it). First, ask me for today's number and what must not break if I haven't told you. Then rewrite my request in five versions: speed (100 times better), height (the goal beyond this task), depth (how the best expert would do it, using their tools), reach (replace the noun with the verb and assemble a team from different fields), and the friend who already found a way ("a friend said it could be 10 times better, and I can't see how"). Tell me which of the five best fits my task and why. Wait for my go-ahead before starting the work. If you can run programs here, download the kit into one of my folders and use: python3 -m kit ampliar and python3 -m kit conferir. My request is:
+Help me ask for more. Use the method from the prompts10x kit (https://github.com/inematds/prompts10x). An ambitious prompt has five parts: a big goal (10 or 100 times, not "a little"), today's number (the yardstick), what must not break (the guardrail), evidence from before-and-after measurements (an independent judge, not you), and an honest fallback (if it's impossible, state the real limit and prove it). First, ask me for today's number and what must not break if I haven't told you. Then rewrite my request in five versions: speed (100 times better), height (the goal beyond this task), depth (how the best expert would do it, using their tools), reach (replace the noun with the verb and assemble a team from different fields), and the friend who already found a way ("a friend said it could be 10 times better, and I can't see how"). Tell me which of the five best fits my task and why. Wait for my go-ahead before starting the work. If you can run programs here, download the kit into one of my folders and use: python3 -m kit ampliar and python3 -m kit conferir. My request is:
 ```
 
 ## The five prompts
 
 | Prompt | What changes | Where it comes from |
 |---|---|---|
-| Speed | "100 times faster," with today's number, the brake, and the real limit if the target is out of reach | Lauren Tan ("your prompts should feel a little delusional") |
+| Speed | "100 times faster," with today's number, the guardrail, and the real limit if the target is out of reach | Lauren Tan ("your prompts should feel a little delusional") |
 | Height | The goal beyond the task ("what do I want to happen next?") | Felix Rieseberg, Anthropic |
 | Depth | Work like the best expert, use their tools, and bring in an independent judge | Felix Rieseberg, Anthropic |
 | Reach | Replace the noun with a verb and bring in a team from other fields | Felix Rieseberg, Anthropic |
@@ -76,10 +76,10 @@ python3 -m kit bancada relatorio
 | File | What it does |
 |---|---|
 | `kit/ampliar.py` | Provides templates for the five prompts in PT, EN, and ES |
-| `kit/conferir.py` | Scores prompts from 0 to 5 (goal, yardstick, brake, judge, limit) and checks for extras (height, depth, reach) using PT/EN/ES vocabulary |
+| `kit/conferir.py` | Scores prompts from 0 to 5 (goal, yardstick, guardrail, judge, limit) and checks for extras (height, depth, reach) using PT/EN/ES vocabulary |
 | `kit/medir.py` | Calculates the median of N runs and stores it in `.prompts10x/medidas.json` |
 | `kit/bancada.py` | Runs the benchmark by copying `bancada/tarefa/`, handing the prompt to `claude -p`, restoring the original tests, and measuring runtime |
-| `bancada/tarefa/` | Contains the slow program (`relatorio.py`), the data generator (`gerar_dados.py`, fixed seed), and the brake (`test_relatorio.py`, byte-for-byte identical output) |
+| `bancada/tarefa/` | Contains the slow program (`relatorio.py`), the data generator (`gerar_dados.py`, fixed seed), and the guardrail (`test_relatorio.py`, byte-for-byte identical output) |
 | `bancada/pedidos/` | Contains the three prompts compared in the benchmark (the ordinary prompt, the 100 times prompt, and the friend who already found a way) |
 | `bancada/RESULTADO.md` | Contains the measured results and what we learned |
 | `bancada/respostas/` | Contains the response and `relatorio.py` from each round |

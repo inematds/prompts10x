@@ -4,14 +4,14 @@ Cómo montar, en una carpeta vacía, el kit que amplía las peticiones para la I
 
 ## 1. Lo que vas a construir
 
-Dejarás de conformarte con el «lo mejoré un poco» de la IA. Podrás pedir mejoras ambiciosas, con una cifra, un límite y una prueba que tú mismo puedas comprobar.
+Dejarás de conformarte con el «lo mejoré un poco» de la IA. Podrás pedir mejoras ambiciosas, con una cifra, un freno y una prueba que tú mismo puedas comprobar.
 
 El resultado final es un comando `python3 -m kit` con cinco acciones (`ampliar`, `conferir`, `medir`, `comparar`, `bancada`), que se ejecuta en tu ordenador sin conexión a internet. El banco de pruebas usa el Claude Code de tu suscripción.
 
 ```
 petición habitual ──► ampliar ──► 5 peticiones (velocidad, altura, profundidad, alcance, amigo)
                                    │
-                         conferir (puntuación 0–5: meta, referencia, límite, verificación, mínimo)
+                         conferir (puntuación 0–5: meta, referencia, freno, verificación, mínimo)
                                    │
 medir --como antes ──► La IA trabaja ──► medir --como depois ──► comparar (N veces)
                                    │
@@ -39,7 +39,7 @@ prompts10x/
 │   ├── tarefa/
 │   │   ├── relatorio.py       # el programa lento (el «antes»)
 │   │   ├── gerar_dados.py     # vendas.csv con semilla fija (80 mil líneas)
-│   │   └── test_relatorio.py  # el límite: salida idéntica byte a byte
+│   │   └── test_relatorio.py  # el freno: salida idéntica byte a byte
 │   ├── pedidos/           # 1-comum.txt, 2-cem-vezes.txt, 3-amigo-achou.txt
 │   ├── respostas/         # se genera: respuesta + relatorio.py de cada ronda
 │   ├── resultados.jsonl   # se genera: una línea por ronda
@@ -103,7 +103,7 @@ El objetivo es comprobar si la petición contiene las cinco partes. Cada parte s
 |---|---|
 | meta | "100 vezes", "10x", "100 veces", "metade", "piso" |
 | referencia | "hoje leva 7,7 s", "currently takes 12 minutes", "hoy tarda 400 ms" |
-| límite | "os testes têm de passar", "without breaking", "byte a byte" |
+| freno | "os testes têm de passar", "without breaking", "byte a byte" |
 | verificación | "meça", "antes e depois", "measure", "prove" |
 | mínimo | "se for impossível", "if … impossible", "si es imposible", "piso real" |
 
