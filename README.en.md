@@ -12,6 +12,8 @@ prompts10x is a free kit for anyone who uses ChatGPT, Claude, Codex, or Gemini a
 
 Read the full guide at **https://inematds.github.io/prompts10x/guia/en/**
 
+🎬 Vídeo: [https://www.youtube.com/watch?v=F1QJEmnZewU](https://www.youtube.com/watch?v=F1QJEmnZewU)
+
 To build it from scratch, see [PLAYBOOK.en.md](PLAYBOOK.en.md).
 
 ## Prompt to paste into your AI
