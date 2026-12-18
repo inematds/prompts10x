@@ -342,7 +342,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. Works with ChatGPT, Claude, Codex, or Gemini.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The five prompts come from a Claude engineer at Anthropic, the CEO of Shopify, and people who use AI agents every day.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: same program, three prompts. The 100x prompt reached 45× in both rounds and was the only one that proved where the limit was.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: We tried three prompts on the same program. All three delivered gains between ~34× and ~45×. Only the 100x prompt had the AI measure its gains and show where it hit a limit.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Paper birds taking off from a keyboard" height="733" src="../assets/hero.jpg" width="1100"/></figure>
@@ -422,10 +422,10 @@
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Speed</span><button data-btn="" type="button">Pause</button></div>
-<div class="vel"><div class="vel-l" data-at="1"><span>Before</span><i style="width:100%"></i><b>7.5 s</b></div>
-<div class="vel-l" data-at="2"><span>"Faster"</span><i style="width:4%"></i><b>0.27 s</b></div>
-<div class="vel-l" data-at="3"><span>"100x, with proof"</span><i style="width:3%"></i><b>0.17 s</b></div>
-<p class="vel-n" data-at="4">Tests pass ✓ · limit verified</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Results from our own tests (round 2). See Measured for all the numbers.</p></div>
+<div class="vel"><div class="vel-l" data-at="1"><span>Before</span><i style="width:100%"></i><b>6.0 s</b></div>
+<div class="vel-l" data-at="2"><span>"Faster"</span><i style="width:3%"></i><b>0.18 s</b></div>
+<div class="vel-l" data-at="3"><span>"100x faster, with proof"</span><i style="width:2%"></i><b>0.13 s</b></div>
+<p class="vel-n" data-at="4">Tests pass ✓ · Limit verified</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">We measured these results again in round 2. The two speed prompts came close. All the results are in Measured.</p></div>
 <div class="jl-txt">
 <p class="num">Prompt 1</p>
 <h3>Speed</h3>
@@ -513,7 +513,7 @@
 <div class="bloco">
 <h3>What to do</h3>
 <p>Spell out what must still be true in the prompt. The tests must pass, the layout must stay the same, or the spreadsheet total must match. Measure the results yourself before and after, using the same method. In our trial, we restored the original tests before measuring, even though the AI left them alone.</p>
-<p class="medido">This happened in our trial. The AI claimed a higher number than we measured. See Measured for the numbers.</p>
+<p class="medido">Even our first measurement was misleading. The numbers changed when we measured again 10 times and alternated between the before and after versions. Measure more than once. See Measured for the numbers.</p>
 </div>
 <div class="bloco">
 <h3>Signs something is wrong</h3>
@@ -605,14 +605,14 @@
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
 <h2>Same program, three prompts, and we measured the results</h2>
-<p class="sub">We started with a slow sales report (7.5 s). We ran each prompt twice using Claude Sonnet 5.5 through the subscription. We restored the original tests before measuring. The program had an obvious flaw, so all three prompts led to big improvements. This was a single test case.</p>
+<p class="sub">We started with a slow sales report (about 6 seconds) and ran each prompt twice using Claude Sonnet 5.5 through the subscription. We restored the original tests before timing the runs. The program had an obvious flaw, so all three prompts led to big speedups. This was just one test case.</p>
 <div class="numeros">
-<div class="numero"><b>45×</b><span>the 100x prompt in both runs (44.8 and 45.1 times faster). It hit the limit and was the only one to say where it was: "I didn't reach 100×… about 0.10 s is as fast as it can go."</span></div>
-<div class="numero"><b>28× to 44×</b><span>the standard prompt. It sped things up, with results that varied. In both runs, the AI said it hadn't timed the original program.</span></div>
-<div class="numero"><b>40× → 34.7×</b><span>the friend's prompt. The AI said "40 times faster," and we measured 34.7. In the other run, it said 35 and we measured 33.2.</span></div>
+<div class="numero"><b>~34× to 45×</b><span>We timed the results from all three prompts again, 10 times each, alternating with the original program. The ranges overlapped, so the speedups were similar. With the friend's prompt, the AI said 40 and 35. We got ~38 and ~39 when we timed them again.</span></div>
+<div class="numero"><b>43× and 45×</b><span>The 100x prompt came in first by a small margin in both rounds. It was the only one that identified the limit: “I didn’t reach 100×… the fastest it can realistically run is about 0.10 seconds.”</span></div>
+<div class="numero"><b>0 measurements</b><span>The basic prompt worked well, but both times the AI said it hadn’t timed the original. The fix worked, but the AI gave no proof of the speedup.</span></div>
 <div class="numero"><b>2 min</b><span>for the 100x prompt. The others took less than 1 minute. Asking for more takes more work from the AI.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">We ran the tests on December 18, 2026. The kit's RESULTADO.md has the table, the AI's responses, and the code for each run. The README links to the sources we drew on for the method. They include Felix Rieseberg's article (October 13, 2026), Lauren Tan's post, and a quote from Tobi Lütke that David Senra published (December 13, 2026).</p>
+<p class="sub" style="font-size:.93rem">We ran the benchmark on December 18, 2026, then timed it again, alternating each version with the original. The kit’s RESULTADO.md has the table, the AI’s responses, and the code from each round. The method draws on Felix Rieseberg’s article (October 13, 2026), Lauren Tan’s post, and a quote from Tobi Lütke that David Senra shared (December 13, 2026). The links are in the README.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -622,7 +622,7 @@
 <details><summary>Do I need to code?</summary><p>No. All five prompts are plain text. Copy one, adapt it to your situation, and paste it into the AI. The Python kit is for anyone who wants to generate prompts and measure the results on their computer.</p></details>
 <details><summary>Does this work with ChatGPT and Gemini, or only with Claude?</summary><p>It works with any of them. What matters is how you write the prompt. Felix Rieseberg says his tip works across models, too.</p></details>
 <details><summary>Won’t asking for 100 times more make the AI make things up?</summary><p>It can if you let the AI be the only judge. That’s why every prompt in the kit includes a guardrail and asks for measurable evidence. You check the number at the end. If the AI falls short, it has to report what it actually achieved.</p></details>
-<details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance because the AI keeps looking longer. Our benchmark shows how many minutes each prompt takes.</p></details>
+<details><summary>Does it cost more?</summary><p>It takes a little longer and uses a bit more of your subscription allowance. The AI keeps looking longer before it stops. In testing, the 100x prompt took about 2 minutes. The others took less than 1 minute. It reached about the same speed and also showed where the limit was.</p></details>
 <details><summary>Who came up with this?</summary><p>Several people contributed. Engineer Lauren Tan wrote that your prompt “should sound a little delusional.” Felix Rieseberg, who works on Claude at Anthropic, outlined four types of goals. Shopify CEO Tobi Lütke described the prompt he uses ("a friend says it can be 10x faster and I can't find it"). The kit brings those ideas together and adds a way to measure results and a guardrail.</p></details>
 <details><summary>What about the student who solved the impossible problem?</summary><p>That was George Dantzig. In 1939, he got to class late, saw two problems on the board, and solved them because he thought they were homework. Both were unsolved problems in statistics. He later said he wouldn’t have tried if he’d known. The same idea applies here. Believing there’s a solution can change how far you look for one.</p></details>
 </div>

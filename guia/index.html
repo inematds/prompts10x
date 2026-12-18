@@ -342,7 +342,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Funciona com ChatGPT, Claude, Codex ou Gemini.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Os cinco pedidos vêm de um engenheiro do Claude, na Anthropic, do CEO da Shopify e de quem usa agentes todo dia.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: o mesmo programa, três pedidos. O pedido 100x chegou a 45× nas duas rodadas e foi o único que provou o limite.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: o mesmo programa, três pedidos. Todos ficaram entre ~34× e ~45×; o que separou foi a prova: só o pedido 100x mediu e mostrou o limite.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Pássaros de papel decolando de um teclado" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -425,10 +425,10 @@
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Velocidade</span><button data-btn="" type="button">Pausar</button></div>
-<div class="vel"><div class="vel-l" data-at="1"><span>Antes</span><i style="width:100%"></i><b>7,5 s</b></div>
-<div class="vel-l" data-at="2"><span>"Mais rápido"</span><i style="width:4%"></i><b>0,27 s</b></div>
-<div class="vel-l" data-at="3"><span>"100x, com régua"</span><i style="width:3%"></i><b>0,17 s</b></div>
-<p class="vel-n" data-at="4">Testes: passam ✓ · limite provado</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Números da nossa bancada (rodada 2). Todos estão em Medido.</p></div>
+<div class="vel"><div class="vel-l" data-at="1"><span>Antes</span><i style="width:100%"></i><b>6,0 s</b></div>
+<div class="vel-l" data-at="2"><span>"Mais rápido"</span><i style="width:3%"></i><b>0,18 s</b></div>
+<div class="vel-l" data-at="3"><span>"100x, com régua"</span><i style="width:2%"></i><b>0,13 s</b></div>
+<p class="vel-n" data-at="4">Testes: passam ✓ · limite provado</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Números da nossa bancada (rodada 2, re-medida). Na velocidade, a diferença é pequena; todos estão em Medido.</p></div>
 <div class="jl-txt">
 <p class="num">Pedido 1</p>
 <h3>Velocidade</h3>
@@ -516,7 +516,7 @@
 <div class="bloco">
 <h3>O que fazer</h3>
 <p>Diga o freio no pedido (os testes passam, o layout não muda, o total da planilha bate). Meça você, antes e depois, com a mesma régua. Na nossa bancada, a IA não mexia nos testes e, mesmo assim, devolvemos os testes originais antes de medir.</p>
-<p class="medido">Na nossa bancada isso aconteceu: a IA disse um número maior que o medido. Os números estão em Medido.</p>
+<p class="medido">Na nossa bancada, até a nossa primeira medição enganou: medindo de novo, 10 vezes e alternando antes e depois, os números mudaram. Meça mais de uma vez. Os números estão em Medido.</p>
 </div>
 <div class="bloco">
 <h3>Sinais de que algo está errado</h3>
@@ -605,14 +605,14 @@
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
 <h2>O mesmo programa, três pedidos, e quem mede somos nós</h2>
-<p class="sub">Um relatório de vendas lento (7,5 s), o Claude Sonnet 5.5 pela assinatura, duas rodadas por pedido, os testes originais devolvidos antes de medir. O programa tinha um defeito óbvio, por isso todo pedido andou muito: é um caso, não uma estatística.</p>
+<p class="sub">Um relatório de vendas lento (cerca de 6 s), o Claude Sonnet 5.5 pela assinatura, duas rodadas por pedido, os testes originais devolvidos antes de medir. O programa tinha um defeito óbvio, por isso todo pedido andou muito: é um caso, não uma estatística.</p>
 <div class="numeros">
-<div class="numero"><b>45×</b><span>o pedido 100x, nas duas rodadas (44,8 e 45,1 vezes). Chegou ao limite e foi o único que mostrou onde ele está: "Não cheguei a 100×… o piso real está em torno de 0,10 s".</span></div>
-<div class="numero"><b>28× a 44×</b><span>o pedido comum. Andou bem, mas variou, e nas duas vezes escreveu que não mediu o antes.</span></div>
-<div class="numero"><b>40× → 34,7×</b><span>o pedido do amigo: a IA disse "40 vezes", a régua mediu 34,7. Na outra rodada, disse 35 e mediu 33,2.</span></div>
+<div class="numero"><b>~34× a 45×</b><span>os três pedidos, re-medidos 10 vezes alternando com o original. As faixas se sobrepõem: na velocidade, ficaram parecidos. O amigo disse 40 e 35; re-medido, deu ~38 e ~39.</span></div>
+<div class="numero"><b>43× e 45×</b><span>o pedido 100x, no topo nas duas rodadas, por pouco. Foi o único que mostrou onde está o limite: "Não cheguei a 100×… o piso real está em torno de 0,10 s".</span></div>
+<div class="numero"><b>0 medidas</b><span>o pedido comum. Andou bem, mas nas duas vezes escreveu que não mediu o antes: trabalho certo, sem prova.</span></div>
 <div class="numero"><b>2 min</b><span>o tempo do pedido 100x, contra menos de 1 minuto dos outros. Pedir mais custa mais trabalho da IA.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Bancada de 18/12/2026: a tabela, as respostas e o código de cada rodada estão no RESULTADO.md do kit. Fontes do método: o artigo de Felix Rieseberg (13/10/2026), o post de Lauren Tan e a frase de Tobi Lütke publicada por David Senra (13/12/2026), com os links no README.</p>
+<p class="sub" style="font-size:.93rem">Bancada de 18/12/2026, re-medida com execuções intercaladas: a tabela, as respostas e o código de cada rodada estão no RESULTADO.md do kit. Fontes do método: o artigo de Felix Rieseberg (13/10/2026), o post de Lauren Tan e a frase de Tobi Lütke publicada por David Senra (13/12/2026), com os links no README.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -622,7 +622,7 @@
 <details><summary>Preciso programar?</summary><p>Não. Os cinco pedidos são texto: copie, troque pelo seu caso e cole na IA. O kit em Python é para quem quer gerar os pedidos e medir no computador.</p></details>
 <details><summary>Funciona no ChatGPT e no Gemini, ou só no Claude?</summary><p>Em qualquer um. O método é sobre o pedido, não sobre a marca da IA. Felix Rieseberg diz o mesmo: a dica dele não depende do modelo.</p></details>
 <details><summary>Pedir 100 vezes não faz a IA inventar?</summary><p>Pode fazer, se ela for a única juíza. Por isso todo pedido do kit leva o freio e a prova medida, e você confere o número no fim. Se a IA não chegar, ela tem de dizer o limite real, não fingir.</p></details>
-<details><summary>Gasta mais?</summary><p>Um pouco mais de tempo e de uso da sua assinatura: a IA procura mais antes de parar. A bancada mostra os minutos de cada pedido.</p></details>
+<details><summary>Gasta mais?</summary><p>Um pouco mais de tempo e de uso da sua assinatura: a IA procura mais antes de parar. Na bancada, o pedido 100x levou cerca de 2 minutos, contra menos de 1 dos outros, e chegou à mesma faixa de velocidade; o que ele trouxe a mais foi a prova do limite.</p></details>
 <details><summary>Quem inventou isso?</summary><p>Ninguém sozinho. A engenheira Lauren Tan escreveu que o seu pedido "deve parecer um pouco delirante"; Felix Rieseberg, que trabalha no Claude, na Anthropic, separou as quatro ambições; e Tobi Lütke, CEO da Shopify, contou o pedido do amigo. O kit junta os três com a régua e o freio.</p></details>
 <details><summary>E a história do aluno que resolveu o problema impossível?</summary><p>É a de George Dantzig, em 1939: ele chegou atrasado à aula, achou que dois problemas no quadro eram lição de casa e resolveu. Eram dois problemas sem solução da estatística. Ele disse depois que, se soubesse, não teria tentado. É a mesma ideia: acreditar que tem solução muda o tamanho da busca.</p></details>
 </div>

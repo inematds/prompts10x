@@ -342,7 +342,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Funciona con ChatGPT, Claude, Codex o Gemini.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Las cinco instrucciones vienen de un ingeniero que trabaja en Claude en Anthropic, del CEO de Shopify y de personas que usan agentes a diario.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: el mismo programa, tres instrucciones. La instrucción 100x llegó a 45× en las dos rondas y fue la única que demostró dónde estaba el límite.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: el mismo programa, tres instrucciones. Todas lograron mejoras de entre ~34× y ~45×. La diferencia estuvo en la prueba: solo con la instrucción 100x se midió y se mostró el límite.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Pájaros de papel que despegan de un teclado" height="733" src="../assets/hero.jpg" width="1100"/></figure>
@@ -422,10 +422,10 @@
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Velocidad</span><button data-btn="" type="button">Pausar</button></div>
-<div class="vel"><div class="vel-l" data-at="1"><span>Antes</span><i style="width:100%"></i><b>7,5 s</b></div>
-<div class="vel-l" data-at="2"><span>"Más rápido"</span><i style="width:4%"></i><b>0,27 s</b></div>
-<div class="vel-l" data-at="3"><span>"100x, con medición"</span><i style="width:3%"></i><b>0,17 s</b></div>
-<p class="vel-n" data-at="4">Pruebas: superadas ✓ · límite comprobado</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Resultados de nuestras pruebas (ronda 2). Todos están en Medido.</p></div>
+<div class="vel"><div class="vel-l" data-at="1"><span>Antes</span><i style="width:100%"></i><b>6,0 s</b></div>
+<div class="vel-l" data-at="2"><span>"Más rápido"</span><i style="width:3%"></i><b>0,18 s</b></div>
+<div class="vel-l" data-at="3"><span>"100x, con medición"</span><i style="width:2%"></i><b>0,13 s</b></div>
+<p class="vel-n" data-at="4">Pruebas superadas ✓ · límite comprobado</p></div><p class="mut" style="font-size:.85rem;margin:8px 0 0">Resultados de nuestras pruebas (ronda 2, con una nueva medición). La diferencia de velocidad es pequeña. Todos los resultados están en Medido.</p></div>
 <div class="jl-txt">
 <p class="num">Instrucción 1</p>
 <h3>Velocidad</h3>
@@ -513,7 +513,7 @@
 <div class="bloco">
 <h3>Qué hacer</h3>
 <p>Incluye el límite en la instrucción (las pruebas deben pasar, el diseño debe quedar igual, el total de la hoja de cálculo debe cuadrar). Mide por tu cuenta antes y después, con el mismo criterio. En nuestro banco de pruebas, la IA no tocó las pruebas. Aun así, restauramos las pruebas originales antes de medir.</p>
-<p class="medido">En nuestras pruebas pasó esto: la IA dio una cifra mayor que la que medimos. Las cifras están en Medido.</p>
+<p class="medido">Hasta nuestra primera medición nos engañó. Volvimos a medir 10 veces, alternando entre el antes y el después, y las cifras cambiaron. Mide más de una vez. Las cifras están en Medido.</p>
 </div>
 <div class="bloco">
 <h3>Señales de que algo anda mal</h3>
@@ -605,14 +605,14 @@
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
 <h2>El mismo programa, tres instrucciones y nosotros medimos</h2>
-<p class="sub">Un informe de ventas lento (7,5 s). Usamos Claude Sonnet 5.5 con la suscripción e hicimos dos rondas por instrucción. Antes de medir, restauramos las pruebas originales. El programa tenía un defecto evidente. Por eso, mejoró mucho con cada instrucción. Es un solo caso, no una estadística.</p>
+<p class="sub">Un informe de ventas tardaba cerca de 6 s. Usamos Claude Sonnet 5.5 con la suscripción e hicimos dos rondas por instrucción. Antes de medir, restauramos las pruebas originales. El programa tenía una falla evidente y las tres instrucciones lograron grandes mejoras. Es un caso puntual, no una estadística.</p>
 <div class="numeros">
-<div class="numero"><b>45×</b><span>la instrucción 100x, en las dos rondas (44,8 y 45,1 veces). Llegó al límite y fue la única que indicó dónde estaba: "No llegué a 100×… el mínimo real ronda los 0,10 s".</span></div>
-<div class="numero"><b>28× a 44×</b><span>la instrucción común. El programa mejoró mucho, pero el resultado varió. En ambas rondas, la IA dijo que no había medido el tiempo inicial.</span></div>
-<div class="numero"><b>40× → 34,7×</b><span>la instrucción del amigo. La IA dijo "40 veces" y la medición dio 34,7. En la otra ronda, dijo 35 y la medición dio 33,2.</span></div>
+<div class="numero"><b>~34× a 45×</b><span>para las tres instrucciones. Volvimos a medir 10 veces, alternando con el programa original. Los rangos se superponen y la velocidad fue parecida en los tres casos. Con la instrucción del amigo, la IA dijo 40 y 35. Al volver a medir, obtuvimos ~38 y ~39.</span></div>
+<div class="numero"><b>43× y 45×</b><span>con la instrucción 100x, la más rápida por poco en ambas rondas. Fue la única que señaló el límite: "No llegué a 100×… el tiempo mínimo real ronda los 0,10 s".</span></div>
+<div class="numero"><b>0 mediciones</b><span>con la instrucción común. El programa mejoró, pero en ambas rondas la IA dijo que no había medido cuánto tardaba antes. El trabajo quedó bien, pero faltó comprobar la mejora.</span></div>
 <div class="numero"><b>2 min</b><span>lo que tardó la instrucción 100x. Las otras tardaron menos de 1 minuto. Pedir más le exige más trabajo a la IA.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Pruebas del 18 de diciembre de 2026. La tabla, las respuestas y el código de cada ronda están en el archivo RESULTADO.md del kit. El método se basa en el artículo de Felix Rieseberg (13 de octubre de 2026), la publicación de Lauren Tan y la frase de Tobi Lütke que publicó David Senra (13 de diciembre de 2026). Los enlaces están en el README.</p>
+<p class="sub" style="font-size:.93rem">Prueba del 18 de diciembre de 2026. Volvimos a medir alternando las ejecuciones. La tabla, las respuestas y el código de cada ronda están en el archivo RESULTADO.md del kit. El método se basa en el artículo de Felix Rieseberg (13 de octubre de 2026), la publicación de Lauren Tan y la frase de Tobi Lütke que publicó David Senra (13 de diciembre de 2026). Los enlaces están en el README.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -622,7 +622,7 @@
 <details><summary>¿Necesito saber programar?</summary><p>No. Las cinco instrucciones son textos que puedes copiar, adaptar a tu caso y pegar en la IA. El kit en Python sirve para generar las instrucciones y medir los resultados en tu computadora.</p></details>
 <details><summary>¿Funciona en ChatGPT y Gemini o solo en Claude?</summary><p>Funciona en cualquiera. El método se centra en cómo escribes la instrucción. Felix Rieseberg dice lo mismo: su consejo funciona con cualquier modelo.</p></details>
 <details><summary>¿Pedirlo 100 veces hace que la IA invente cosas?</summary><p>Puede pasar si la IA es la única que evalúa el resultado. Por eso, cada instrucción del kit incluye un freno y una prueba medida antes y después. Al final, compruebas tú la cifra. Si la IA no alcanza la meta, tiene que decir hasta dónde llegó de verdad.</p></details>
-<details><summary>¿Consume más?</summary><p>Toma un poco más de tiempo y consume un poco más de tu suscripción porque la IA sigue buscando antes de detenerse. El banco de pruebas muestra cuántos minutos toma cada instrucción.</p></details>
+<details><summary>¿Consume más?</summary><p>Toma un poco más de tiempo y consume un poco más de tu suscripción porque la IA sigue buscando antes de parar. En la prueba, la instrucción de 100x tardó unos 2 minutos y las demás, menos de 1 minuto. Alcanzó un rango de velocidad similar y además demostró hasta dónde podía llegar.</p></details>
 <details><summary>¿Quién inventó esto?</summary><p>Fue una combinación de aportes. La ingeniera Lauren Tan escribió que tu instrucción «debe sonar un poco descabellada». Felix Rieseberg, que trabaja en Claude en Anthropic, distinguió cuatro tipos de ambición. Y Tobi Lütke, CEO de Shopify, contó el pedido que él usa: el del amigo que ya encontró la solución. El kit reúne los tres aportes y añade una forma de medir el resultado y un freno.</p></details>
 <details><summary>¿Y la historia del estudiante que resolvió el problema imposible?</summary><p>Es la historia de George Dantzig. En 1939 llegó tarde a clase y pensó que los dos problemas escritos en el pizarrón eran la tarea. Los resolvió. Eran dos problemas de estadística que seguían sin resolverse. Después dijo que, de haberlo sabido, no lo habría intentado. La idea es la misma: creer que hay una solución cambia hasta dónde buscas.</p></details>
 </div>
