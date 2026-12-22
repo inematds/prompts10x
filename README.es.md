@@ -12,7 +12,7 @@ prompts10x es un kit gratuito para quienes usan ChatGPT, Claude, Codex o Gemini 
 
 Guía completa en **https://inematds.github.io/prompts10x/guia/es/**
 
-🎬 Vídeo: [https://www.youtube.com/watch?v=F1QJEmnZewU](https://www.youtube.com/watch?v=F1QJEmnZewU)
+🎬 Vídeo: [https://www.youtube.com/watch?v=F1QJEmnZewU](https://www.youtube.com/watch?v=F1QJEmnZewU) · [https://www.youtube.com/watch?v=8P1D2Ypwz_Q](https://www.youtube.com/watch?v=8P1D2Ypwz_Q)
 
 Para construirlo desde cero, consulta [PLAYBOOK.es.md](PLAYBOOK.es.md).
 
