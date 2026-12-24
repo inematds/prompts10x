@@ -37,6 +37,26 @@ Help me ask for more. Use the method from the prompts10x kit (https://github.com
 - **Just want to see how it works?** The [guide](https://inematds.github.io/prompts10x/guia/en/) explains the five prompts and gives you text to copy.
 - **Where can I download it?** Get the kit's folder of Python programs at https://github.com/inematds/prompts10x. You can run it without an installer.
 
+## What’s in the kit
+
+This kit helps you ask the AI for more, with a big goal and a guardrail for what must not break, and measure for yourself whether the result improved. Here’s what you get:
+
+**The main tools**
+
+- **[Prompt expander](kit/ampliar.py)**: turns your prompt into five ambitious versions, ready to paste into the AI, in Portuguese, English, or Spanish.
+- **[Prompt checker](kit/conferir.py)**: scores your prompt from 0 to 5, shows which parts are missing, and gives a tip for filling in each one.
+- **[Before-and-after yardstick](kit/medir.py)**: times a program several times, keeps the middle time, and shows how many times faster it got.
+- **[Test bench](kit/bancada.py)**: gives three prompts to the AI, each on a copy of the same slow program, and measures the time without trusting what the AI says.
+
+**What else is included**
+
+- **[Three prompts to compare](bancada/pedidos/)**: shows the same task asked three ways: the usual one, the 100 times one, and the friend who's already found it.
+- **[Slow sample program](bancada/tarefa/)**: includes a slow sales report, a generator of fictional data, and tests that check whether the output stays the same.
+- **[Results from our test (in Portuguese)](bancada/RESULTADO.md)**: shows the times measured in each round, what we learned, and the limits of the test.
+- **[Saved AI responses](bancada/respostas/)**: gathers what the AI answered and the program it delivered in each of the six rounds.
+- **[Playbook for building from scratch](PLAYBOOK.en.md)**: teaches you to build the kit in an empty folder, step by step, with a check at each stage.
+- **[Kit tests](tests/test_kit.py)**: checks whether the expander, the score, the yardstick, and the test bench report work as they should.
+
 ## The process from start to finish (6 steps)
 
 🧠 = you · ⚙️ = kit script (runs without AI or internet access) · 🤖 = AI working for you

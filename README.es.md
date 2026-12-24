@@ -37,6 +37,26 @@ Vas a ayudarme a pedir más. Usa el método del kit prompts10x (https://github.c
 - **¿Solo quieres entenderlo?** La [guía](https://inematds.github.io/prompts10x/guia/es/) explica las cinco peticiones e incluye el texto para copiar.
 - **¿Dónde descargarlo?** El kit se distribuye como una carpeta de programas en Python en https://github.com/inematds/prompts10x
 
+## Qué incluye el kit
+
+Este kit te ayuda a pedirle más a la IA, con una gran meta y un límite de lo que no se puede romper, y a medir tú mismo si el resultado mejoró. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Ampliador de instrucciones](kit/ampliar.py)**: transforma tu instrucción en cinco versiones ambiciosas, listas para pegar en la IA, en portugués, inglés o español.
+- **[Evaluador de instrucciones](kit/conferir.py)**: le da a tu instrucción un puntaje de 0 a 5, muestra qué partes faltan y trae un consejo para completar cada una.
+- **[Regla del antes y el después](kit/medir.py)**: cronometra un programa varias veces, guarda el tiempo del medio y muestra cuántas veces se volvió más rápido.
+- **[Banco de pruebas](kit/bancada.py)**: le entrega tres instrucciones a la IA, cada una en una copia del mismo programa lento, y mide el tiempo sin confiar en lo que ella dice.
+
+**Qué más incluye**
+
+- **[Tres instrucciones para comparar](bancada/pedidos/)**: muestra el mismo trabajo pedido de tres maneras: la común, la de 100 veces y la del amigo que ya encontró la solución.
+- **[Programa lento de ejemplo](bancada/tarefa/)**: trae un informe de ventas lento, un generador de datos ficticios y pruebas que comprueban si la salida sigue igual.
+- **[Resultado de nuestra prueba (en portugués)](bancada/RESULTADO.md)**: muestra los tiempos medidos en cada ronda, lo que aprendimos y los límites de la prueba.
+- **[Respuestas guardadas de la IA](bancada/respostas/)**: reúne lo que respondió la IA y el programa que entregó en cada una de las seis rondas.
+- **[Playbook para construir desde cero](PLAYBOOK.es.md)**: enseña a armar el kit en una carpeta vacía, paso a paso, con una comprobación en cada etapa.
+- **[Pruebas del kit](tests/test_kit.py)**: comprueba si el ampliador, el puntaje, la regla y el informe del banco de pruebas funcionan como deberían.
+
 ## El proceso, de principio a fin (6 pasos)
 
 🧠 = tú · ⚙️ = script del kit (sin IA, sin internet) · 🤖 = la IA trabajando por ti

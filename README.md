@@ -37,6 +37,26 @@ Você vai me ajudar a pedir mais. Use o método do kit prompts10x (https://githu
 - **Quer só entender?** O [guia](https://inematds.github.io/prompts10x/guia/) explica os cinco pedidos e traz o texto para copiar.
 - **Onde baixar?** Não há instalador: o kit é uma pasta de programas Python em https://github.com/inematds/prompts10x
 
+## O que vem no kit
+
+Este kit serve para você pedir mais à IA, com meta grande e um limite do que não pode quebrar, e medir você mesmo se o resultado melhorou. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Ampliador de pedidos](kit/ampliar.py)**: transforma o seu pedido em cinco versões ambiciosas, prontas para colar na IA, em português, inglês ou espanhol.
+- **[Conferidor de pedidos](kit/conferir.py)**: dá nota de 0 a 5 ao seu pedido, mostra quais partes faltam e traz uma dica para completar cada uma.
+- **[Régua do antes e depois](kit/medir.py)**: cronometra um programa várias vezes, guarda o tempo do meio e mostra quantas vezes ele ficou mais rápido.
+- **[Bancada de teste](kit/bancada.py)**: entrega três pedidos à IA, cada um numa cópia do mesmo programa lento, e mede o tempo sem confiar no que ela diz.
+
+**O que vem junto**
+
+- **[Três pedidos para comparar](bancada/pedidos/)**: mostra o mesmo trabalho pedido de três jeitos: o comum, o de 100 vezes e o do amigo que já achou.
+- **[Programa lento de exemplo](bancada/tarefa/)**: traz um relatório de vendas lento, um gerador de dados fictícios e testes que conferem se a saída continua igual.
+- **[Resultado do nosso teste](bancada/RESULTADO.md)**: mostra os tempos medidos em cada rodada, o que aprendemos e os limites do teste.
+- **[Respostas guardadas da IA](bancada/respostas/)**: reúne o que a IA respondeu e o programa que ela entregou em cada uma das seis rodadas.
+- **[Playbook para construir do zero](PLAYBOOK.md)**: ensina a montar o kit numa pasta vazia, passo a passo, com uma conferência em cada etapa.
+- **[Testes do kit](tests/test_kit.py)**: confere se o ampliador, a nota, a régua e o relatório da bancada funcionam como deveriam.
+
 ## O processo, do início ao fim (6 passos)
 
 🧠 = você · ⚙️ = script do kit (sem IA, sem internet) · 🤖 = a IA trabalhando por você
