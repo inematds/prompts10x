@@ -547,6 +547,26 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia, os pedidos e o kit são grátis. Você só precisa de uma IA que já usa: colar o pedido nela gasta o limite do seu plano, e pedido grande gasta mais. O kit não cobra por uso. Se for assinar uma IA, confira o preço no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Responde ao pedido que você cola e faz o trabalho. Na bancada, que é opcional, o Claude Code atende três pedidos por rodada. Tudo isso gasta o limite do plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Ampliar o pedido, dar a nota de 0 a 5, cronometrar e comparar o antes e o depois. Roda em Python no seu computador, sem IA e sem internet.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Medir o antes</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ampliar o pedido em cinco versões</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Conferir a nota do pedido</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Colar o pedido escolhido na sua IA</td><td data-l="Quem faz">🧠 a IA que você já usa</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Medir o depois e comparar</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Repetir o nosso teste na bancada (opcional)</td><td data-l="Quem faz">🧠 Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>--modelo</code></td></tr>
+</table></div>
+<p class="cu-n">A opção <code>--modelo</code> da bancada tem o valor padrão em kit/__main__.py; aumentar <code>--rodadas</code> gasta mais do seu plano.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de começar</p>
 <h2>O que você precisa ter, e o que o kit não promete</h2>

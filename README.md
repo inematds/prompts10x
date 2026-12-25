@@ -37,6 +37,13 @@ Você vai me ajudar a pedir mais. Use o método do kit prompts10x (https://githu
 - **Quer só entender?** O [guia](https://inematds.github.io/prompts10x/guia/) explica os cinco pedidos e traz o texto para copiar.
 - **Onde baixar?** Não há instalador: o kit é uma pasta de programas Python em https://github.com/inematds/prompts10x
 
+## Quanto custa
+
+O guia, os pedidos e o kit são grátis. Você só precisa de uma IA que já usa: colar o pedido nela gasta o limite do seu plano, e pedido grande gasta mais. O kit não cobra por uso. Se for assinar uma IA, confira o preço no site oficial.
+
+- **🧠 IA:** Responde ao pedido que você cola e faz o trabalho. Na bancada, que é opcional, o Claude Code atende três pedidos por rodada. Tudo isso gasta o limite do plano.
+- **⚙️ Programa, sem IA:** Ampliar o pedido, dar a nota de 0 a 5, cronometrar e comparar o antes e o depois. Roda em Python no seu computador, sem IA e sem internet.
+
 ## O que vem no kit
 
 Este kit serve para você pedir mais à IA, com meta grande e um limite do que não pode quebrar, e medir você mesmo se o resultado melhorou. Para isso, você recebe:

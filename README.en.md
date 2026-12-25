@@ -37,6 +37,13 @@ Help me ask for more. Use the method from the prompts10x kit (https://github.com
 - **Just want to see how it works?** The [guide](https://inematds.github.io/prompts10x/guia/en/) explains the five prompts and gives you text to copy.
 - **Where can I download it?** Get the kit's folder of Python programs at https://github.com/inematds/prompts10x. You can run it without an installer.
 
+## How much it costs
+
+The guide, the prompts, and the kit are free. All you need is an AI you already use: pasting a prompt into it uses your subscription allowance, and a big prompt uses more. The kit doesn’t charge for use. If you’re going to subscribe to an AI, check the price on its official site.
+
+- **🧠 AI:** It responds to the prompt you paste and does the work. In the benchmark, which is optional, Claude Code handles three prompts per round. All of this uses your subscription allowance.
+- **⚙️ Software, no AI:** Expanding the prompt, scoring it from 0 to 5, timing, and comparing before and after. It runs in Python on your computer, with no AI and no internet.
+
 ## What’s in the kit
 
 This kit helps you ask the AI for more, with a big goal and a guardrail for what must not break, and measure for yourself whether the result improved. Here’s what you get:

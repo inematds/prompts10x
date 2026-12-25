@@ -544,6 +544,26 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide, the prompts, and the kit are free. All you need is an AI you already use: pasting a prompt into it uses your subscription allowance, and a big prompt uses more. The kit doesn’t charge for use. If you’re going to subscribe to an AI, check the price on its official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>It responds to the prompt you paste and does the work. In the benchmark, which is optional, Claude Code handles three prompts per round. All of this uses your subscription allowance.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>Expanding the prompt, scoring it from 0 to 5, timing, and comparing before and after. It runs in Python on your computer, with no AI and no internet.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Measure the before</td><td data-l="Who does it">⚙️ kit program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn’t use a model</td></tr>
+<tr><td data-l="Step">Expand the prompt into five versions</td><td data-l="Who does it">⚙️ kit program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn’t use a model</td></tr>
+<tr><td data-l="Step">Check the prompt’s score</td><td data-l="Who does it">⚙️ kit program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn’t use a model</td></tr>
+<tr><td data-l="Step">Paste the prompt you chose into your AI</td><td data-l="Who does it">🧠 the AI you already use</td><td data-l="What it uses">your subscription allowance</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Measure the after and compare</td><td data-l="Who does it">⚙️ kit program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn’t use a model</td></tr>
+<tr><td data-l="Step">Repeat our test in the benchmark (optional)</td><td data-l="Who does it">🧠 Claude Code</td><td data-l="What it uses">your subscription allowance</td><td data-l="Where to change the model"><code>--modelo</code></td></tr>
+</table></div>
+<p class="cu-n">The benchmark’s <code>--modelo</code> option has its default value in kit/__main__.py; increasing <code>--rodadas</code> uses more of your subscription allowance.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you start</p>
 <h2>What you need and what the kit doesn’t promise</h2>
